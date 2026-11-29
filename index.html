@@ -128,7 +128,7 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
 <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
 <div class="cursorglow" aria-hidden="true"></div>
 
-<div class="updated"><div class="wrap">Last edited: <span id="edited">30 Nov 2026, 00:19 (Paris)</span></div></div>
+<div class="updated"><div class="wrap">Last edited: <span id="edited">30 Nov 2026, 00:21 (Paris)</span></div></div>
 
 <header>
   <div class="wrap">
@@ -288,11 +288,11 @@ const fine = window.matchMedia('(pointer:fine)').matches;
     if(mx!==null){
       // trail a bit up-left of the cursor so the rest of the page stays clickable
       const dx=(mx-46)-cx, dy=(my-30)-cy;
-      tx+=dx*0.11; ty+=dy*0.11;                 // clingy lag
-      const rot=Math.max(-14,Math.min(14,dx*0.06));
+      tx+=dx*0.02; ty+=dy*0.02;                 // slow clingy drift (~2-3s across the page)
+      const rot=Math.max(-10,Math.min(10,dx*0.03));
       cta.style.transform=`translate(${tx}px,${ty}px) rotate(${rot}deg)`;
     } else {
-      tx+=(0-tx)*0.08; ty+=(0-ty)*0.08;          // ease back home when cursor leaves
+      tx+=(0-tx)*0.02; ty+=(0-ty)*0.02;          // ease back home when cursor leaves
       cta.style.transform=`translate(${tx}px,${ty}px)`;
     }
     requestAnimationFrame(loop);
