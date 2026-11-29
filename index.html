@@ -128,7 +128,7 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
 <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
 <div class="cursorglow" aria-hidden="true"></div>
 
-<div class="updated"><div class="wrap">Last edited: <span id="edited">30 Nov 2026, 00:13 (Paris)</span></div></div>
+<div class="updated"><div class="wrap">Last edited: <span id="edited">30 Nov 2026, 00:19 (Paris)</span></div></div>
 
 <header>
   <div class="wrap">
@@ -273,15 +273,30 @@ const fine = window.matchMedia('(pointer:fine)').matches;
   });
 })();
 
-// magnetic Instagram button
+// clingy Instagram button — chases the cursor everywhere on the page
 (function(){
   const cta=document.querySelector('.cta'); if(!cta||reduce||!fine) return;
-  cta.addEventListener('mousemove',e=>{
+  cta.style.willChange='transform';
+  cta.style.zIndex='5'; cta.style.position='relative';
+  cta.style.transition='box-shadow .2s ease';   // let JS own the transform (no CSS easing fight)
+  let tx=0,ty=0, mx=null,my=null;
+  window.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; });
+  window.addEventListener('mouseout',e=>{ if(!e.relatedTarget){ mx=null; my=null; } });
+  (function loop(){
     const r=cta.getBoundingClientRect();
-    const x=(e.clientX-r.left-r.width/2), y=(e.clientY-r.top-r.height/2);
-    cta.style.transform=`translate(${x*0.35}px,${y*0.5}px)`;
-  });
-  cta.addEventListener('mouseleave',()=>{ cta.style.transform=''; });
+    const cx=r.left+r.width/2, cy=r.top+r.height/2;
+    if(mx!==null){
+      // trail a bit up-left of the cursor so the rest of the page stays clickable
+      const dx=(mx-46)-cx, dy=(my-30)-cy;
+      tx+=dx*0.11; ty+=dy*0.11;                 // clingy lag
+      const rot=Math.max(-14,Math.min(14,dx*0.06));
+      cta.style.transform=`translate(${tx}px,${ty}px) rotate(${rot}deg)`;
+    } else {
+      tx+=(0-tx)*0.08; ty+=(0-ty)*0.08;          // ease back home when cursor leaves
+      cta.style.transform=`translate(${tx}px,${ty}px)`;
+    }
+    requestAnimationFrame(loop);
+  })();
 })();
 
 // 3D tilt on prompt cards
