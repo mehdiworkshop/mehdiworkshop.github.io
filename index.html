@@ -28,6 +28,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 @keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,-30px) scale(1.1)}}
 @keyframes float3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,50px) scale(.92)}}
 
+/* cursor glow */
+.cursorglow{position:fixed;top:0;left:0;width:300px;height:300px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(15,90,67,.20),transparent 68%);transform:translate(-50%,-50%);mix-blend-mode:multiply;opacity:0;transition:opacity .4s ease}
+
 .wrap{max-width:980px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 a{color:inherit}
 .g{color:var(--green)}
@@ -36,8 +40,13 @@ a{color:inherit}
 
 /* HERO */
 header{padding:90px 0 54px}
-h1{font-weight:850;letter-spacing:-.04em;line-height:.98;font-size:clamp(40px,11vw,120px);margin:0;overflow-wrap:anywhere}
-h1 .g{display:inline-block;animation:pulse 3s ease-in-out infinite}
+h1{font-weight:850;letter-spacing:-.04em;line-height:.98;font-size:clamp(34px,10.5vw,120px);margin:0}
+.brand{display:inline}
+.ltr{display:inline-block;animation:floaty 3.6s ease-in-out infinite;animation-delay:var(--d)}
+.ltr .in{display:inline-block;transform-origin:bottom center;transition:transform .4s cubic-bezier(.34,1.7,.5,1),color .25s ease}
+.ltr:hover .in{transform:translateY(-18px) scale(1.28) rotate(-7deg);color:var(--green)}
+.ltr .in.g{color:var(--green);animation:pulse 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}
 .role{font-size:clamp(19px,3vw,30px);font-weight:700;letter-spacing:-.02em;margin-top:22px;max-width:640px}
 .cta{display:inline-block;margin-top:34px;padding:16px 30px;border-radius:18px;background:var(--ink);color:#F6EFE2;
@@ -55,7 +64,7 @@ h2{font-weight:850;letter-spacing:-.03em;font-size:clamp(32px,5vw,52px);margin:1
 .lead{color:var(--muted);font-size:17px;margin-bottom:34px}
 
 /* PROMPT CARDS — glass */
-.pgrid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pgrid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));perspective:1000px}
 .pcard{background:rgba(231,219,198,.5);-webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1);
   border:1.5px solid rgba(255,255,255,.4);border-radius:22px;padding:28px 26px;display:flex;flex-direction:column;
   box-shadow:0 12px 34px rgba(30,42,36,.09);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,border-color .25s ease}
@@ -117,12 +126,13 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
 <body>
 
 <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+<div class="cursorglow" aria-hidden="true"></div>
 
-<div class="updated"><div class="wrap">Last edited: <span id="edited">30 Nov 2026, 00:08 (Paris)</span></div></div>
+<div class="updated"><div class="wrap">Last edited: <span id="edited">30 Nov 2026, 00:13 (Paris)</span></div></div>
 
 <header>
   <div class="wrap">
-    <h1 class="reveal">mehdiworkshop<span class="g">.</span></h1>
+    <h1 class="reveal"><span class="brand" data-text="mehdiworkshop.">mehdiworkshop.</span></h1>
     <div class="role reveal">AI prompts, workflows and creations <span class="g">— the stuff behind my Instagram.</span></div>
     <a class="cta reveal" href="https://instagram.com/mehdiworkshop" target="_blank" rel="noopener">Follow on Instagram →</a>
   </div>
@@ -246,6 +256,53 @@ function copyPrompt(btn){
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold:.15});
   els.forEach(e=>io.observe(e));
+})();
+
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = window.matchMedia('(pointer:fine)').matches;
+
+// split "mehdiworkshop." into interactive letters
+(function(){
+  const b = document.querySelector('.brand'); if(!b) return;
+  const txt = b.dataset.text; b.textContent='';
+  [...txt].forEach((ch,i)=>{
+    const o=document.createElement('span'); o.className='ltr'; o.style.setProperty('--d',(i*0.08)+'s');
+    const inr=document.createElement('span'); inr.className='in'+(ch==='.'?' g':''); inr.textContent=ch;
+    o.appendChild(inr); b.appendChild(o);
+    b.appendChild(document.createElement('wbr'));
+  });
+})();
+
+// magnetic Instagram button
+(function(){
+  const cta=document.querySelector('.cta'); if(!cta||reduce||!fine) return;
+  cta.addEventListener('mousemove',e=>{
+    const r=cta.getBoundingClientRect();
+    const x=(e.clientX-r.left-r.width/2), y=(e.clientY-r.top-r.height/2);
+    cta.style.transform=`translate(${x*0.35}px,${y*0.5}px)`;
+  });
+  cta.addEventListener('mouseleave',()=>{ cta.style.transform=''; });
+})();
+
+// 3D tilt on prompt cards
+(function(){
+  if(reduce||!fine) return;
+  document.querySelectorAll('.pcard').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      const px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
+      card.style.transform=`rotateY(${px*8}deg) rotateX(${-py*8}deg) translateY(-6px)`;
+    });
+    card.addEventListener('mouseleave',()=>{ card.style.transform=''; });
+  });
+})();
+
+// green glow following the cursor
+(function(){
+  const g=document.querySelector('.cursorglow'); if(!g||reduce||!fine) return;
+  let tx=0,ty=0,cx=0,cy=0,on=false;
+  window.addEventListener('mousemove',e=>{ tx=e.clientX; ty=e.clientY; if(!on){on=true;g.style.opacity=1;} });
+  (function loop(){ cx+=(tx-cx)*0.15; cy+=(ty-cy)*0.15; g.style.left=cx+'px'; g.style.top=cy+'px'; requestAnimationFrame(loop); })();
 })();
 </script>
 </body>
