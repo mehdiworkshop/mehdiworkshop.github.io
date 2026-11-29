@@ -32,6 +32,10 @@ echo
 
 # 3) Envoi vers GitHub
 echo "[3/3] Envoi du site vers GitHub..."
+# met a jour la date "Last edited" (heure de Paris) dans index.html
+STAMP="$(LC_TIME=en_US.UTF-8 TZ='Europe/Paris' date '+%d %b %Y, %H:%M (Paris)')"
+sed -i -E "s#(id=\"edited\">)[^<]*(</span>)#\1${STAMP}\2#" index.html
+echo "      Last edited: ${STAMP}"
 git add -A
 git commit -m "Update site" >/dev/null 2>&1 || echo "      (rien de nouveau a committer)"
 if git push -u origin main; then
