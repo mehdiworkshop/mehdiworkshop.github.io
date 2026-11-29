@@ -6,92 +6,101 @@
 <title>mehdiworkshop — AI prompts & creations</title>
 <meta name="description" content="The hub behind @mehdiworkshop — AI prompts, workflows and creations I share on Instagram.">
 <style>
-  :root{
-    --bg:#0b0c10; --panel:#14161d; --line:#242833;
-    --txt:#e9eaf0; --muted:#9aa0b0; --accent:#7c5cff; --accent2:#19c37d;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-    background:radial-gradient(1200px 600px at 70% -10%,#1b1430 0,transparent 60%),var(--bg);
-    color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+@font-face { font-family: Inter; src: url(fonts/InterVariable.woff2); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Mono; src: url(fonts/UbuntuSansMono.ttf); font-weight: 100 900; font-display: swap; }
 
-  header{padding:70px 0 40px;text-align:center}
-  .logo{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);font-weight:700}
-  h1{font-size:clamp(34px,6vw,60px);margin:10px 0 6px;letter-spacing:-1px}
-  .tag{color:var(--muted);font-size:clamp(15px,2.5vw,19px);max-width:620px;margin:0 auto}
-  .cta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:12px 22px;
-    background:var(--accent);color:#fff;border-radius:999px;text-decoration:none;font-weight:600;
-    transition:transform .15s ease, box-shadow .15s ease;box-shadow:0 8px 30px rgba(124,92,255,.35)}
-  .cta:hover{transform:translateY(-2px)}
+:root{ --sand:#EFE6D6; --ink:#1E2A24; --muted:#6E6A5E; --green:#0F5A43; --line:#D4C6AE; --panel:#E7DBC6; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sand);font-family:Inter,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.20;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>");}
+.wrap{max-width:980px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+a{color:inherit}
+.g{color:var(--green)}
+.kick{font-family:Mono;font-weight:700;color:var(--green);letter-spacing:.04em;font-size:15px;text-transform:none}
 
-  section{padding:46px 0;border-top:1px solid var(--line)}
-  h2{font-size:26px;margin:0 0 6px}
-  .sub{color:var(--muted);margin:0 0 26px}
+/* HERO */
+header{padding:90px 0 54px}
+h1{font-weight:850;letter-spacing:-.04em;line-height:.98;font-size:clamp(58px,12vw,120px);margin:18px 0 0}
+.role{font-size:clamp(19px,3vw,30px);font-weight:700;letter-spacing:-.02em;margin-top:22px;max-width:640px}
+.cta{display:inline-block;margin-top:34px;padding:16px 30px;border-radius:18px;background:var(--ink);color:#F6EFE2;
+  font-weight:800;letter-spacing:-.01em;font-size:18px;text-decoration:none;transition:transform .15s ease}
+.cta:hover{transform:translateY(-2px)}
 
-  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
-    transition:transform .15s ease,border-color .15s ease}
-  .card:hover{transform:translateY(-3px);border-color:var(--accent)}
-  .card .ph{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(135deg,#1d2030,#2a2140);color:var(--muted);font-size:14px}
-  .card .body{padding:14px 16px}
-  .card h3{margin:0 0 4px;font-size:16px}
-  .card p{margin:0;color:var(--muted);font-size:14px}
+/* SECTIONS */
+section{padding:50px 0;border-top:2px solid var(--line)}
+h2{font-weight:850;letter-spacing:-.03em;font-size:clamp(32px,5vw,52px);margin:10px 0 4px}
+.lead{color:var(--muted);font-size:17px;margin-bottom:30px}
 
-  .prompt{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin-bottom:16px}
-  .prompt .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-  .prompt h3{margin:0;font-size:17px}
-  .badge{font-size:12px;color:var(--accent2);border:1px solid var(--accent2);border-radius:999px;padding:2px 10px;white-space:nowrap}
-  pre{margin:0;background:#0e1016;border:1px solid var(--line);border-radius:10px;padding:14px;
-    overflow:auto;font-size:13.5px;color:#d7dae6;white-space:pre-wrap}
-  .copy{margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--muted);
-    border-radius:8px;padding:7px 14px;cursor:pointer;font-size:13px;transition:all .15s}
-  .copy:hover{border-color:var(--accent);color:var(--txt)}
+/* PROMPTS */
+.prompt{border-top:2px solid var(--line);padding:26px 0}
+.prompt:last-child{border-bottom:2px solid var(--line)}
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
+.prompt h3{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.tag{font-family:Mono;font-size:13px;color:var(--green);border:1.5px solid var(--green);border-radius:999px;padding:3px 12px;white-space:nowrap}
+pre{font-family:Mono;background:var(--ink);color:#EFE6D6;border-radius:14px;padding:18px 20px;
+  font-size:14.5px;line-height:1.6;overflow:auto;white-space:pre-wrap}
+.copy{margin-top:12px;font-family:Mono;background:transparent;border:1.5px solid var(--ink);color:var(--ink);
+  border-radius:10px;padding:8px 18px;cursor:pointer;font-size:13px;font-weight:700;transition:all .15s}
+.copy:hover{background:var(--ink);color:#F6EFE2}
+.more{font-family:Mono;color:var(--muted);font-size:14px;margin-top:22px}
 
-  footer{padding:40px 0 60px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
-  footer a{color:var(--accent);text-decoration:none}
+/* GALLERY */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--green)}
+.card .ph{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:Mono;font-size:13px;color:var(--muted);padding:14px}
+.card .body{padding:12px 16px;border-top:2px solid var(--line)}
+.card h3{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:13px}
+
+/* FOOT */
+footer{padding:46px 0 70px;border-top:2px solid var(--line);font-family:Mono;color:var(--muted);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:15px}
+footer a{color:var(--green);text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <div class="logo">mehdiworkshop</div>
-    <h1>AI prompts &amp; creations</h1>
-    <p class="tag">The hub behind <strong>@mehdiworkshop</strong> — the prompts, settings and workflows powering what I share on Instagram.</p>
+    <div class="kick">Chkoun ana ?</div>
+    <h1>mehdiworkshop<span class="g">.</span></h1>
+    <div class="role">AI prompts, workflows and creations <span class="g">— the stuff behind my Instagram.</span></div>
     <a class="cta" href="https://instagram.com/mehdiworkshop" target="_blank" rel="noopener">Follow on Instagram →</a>
   </div>
 </header>
 
 <section id="prompts">
   <div class="wrap">
+    <div class="kick">Wech ra7 tl9aw hna ?</div>
     <h2>Prompts</h2>
-    <p class="sub">Copy-paste ready. Tweak and make them yours.</p>
+    <p class="lead">Copy-paste ready. Tweak them and make them yours.</p>
 
     <div class="prompt">
-      <div class="top"><h3>Cinematic portrait</h3><span class="badge">image</span></div>
+      <div class="prow"><h3>Cinematic portrait</h3><span class="tag">image</span></div>
       <pre>cinematic portrait of a woman, golden hour backlight, 85mm lens,
 shallow depth of field, film grain, moody color grade --ar 4:5</pre>
       <button class="copy" onclick="copyPrompt(this)">Copy</button>
     </div>
 
     <div class="prompt">
-      <div class="top"><h3>Product shot</h3><span class="badge">image</span></div>
+      <div class="prow"><h3>Product shot</h3><span class="tag">image</span></div>
       <pre>minimal product photo of a perfume bottle on wet stone,
 soft studio light, reflections, high detail, clean background --ar 1:1</pre>
       <button class="copy" onclick="copyPrompt(this)">Copy</button>
     </div>
 
-    <p class="sub" style="margin-top:8px">➕ More prompts coming soon.</p>
+    <p class="more">+ More prompts coming soon.</p>
   </div>
 </section>
 
 <section id="gallery">
   <div class="wrap">
+    <div class="kick">Des démos réelles</div>
     <h2>Gallery</h2>
-    <p class="sub">A selection of my AI images &amp; videos. (Replace these placeholders with your files.)</p>
+    <p class="lead">A selection of my AI images &amp; videos. Replace these placeholders with your files in <strong>images/</strong>.</p>
     <div class="grid">
       <div class="card"><div class="ph">Add image →<br>images/01.jpg</div><div class="body"><h3>Untitled #1</h3><p>short caption</p></div></div>
       <div class="card"><div class="ph">Add image →<br>images/02.jpg</div><div class="body"><h3>Untitled #2</h3><p>short caption</p></div></div>
@@ -102,8 +111,9 @@ soft studio light, reflections, high detail, clean background --ar 1:1</pre>
 </section>
 
 <footer>
-  <div class="wrap">
-    Made by <strong>Mehdi</strong> · <a href="https://instagram.com/mehdiworkshop" target="_blank" rel="noopener">@mehdiworkshop</a>
+  <div class="wrap" style="display:flex;justify-content:space-between;width:100%;max-width:980px">
+    <span>@mehdiworkshop</span>
+    <span>Instagram · <a href="https://instagram.com/mehdiworkshop" target="_blank" rel="noopener">follow →</a></span>
   </div>
 </footer>
 
