@@ -37,6 +37,7 @@ h2{font-weight:850;letter-spacing:-.03em;font-size:clamp(32px,5vw,52px);margin:1
 .prompt:last-child{border-bottom:2px solid var(--line)}
 .prow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
 .prompt h3{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.plead{color:var(--muted);font-size:15px;margin:-4px 0 14px;max-width:640px}
 .tag{font-family:Mono;font-size:13px;color:var(--green);border:1.5px solid var(--green);border-radius:999px;padding:3px 12px;white-space:nowrap}
 pre{font-family:Mono;background:var(--ink);color:#EFE6D6;border-radius:14px;padding:18px 20px;
   font-size:14.5px;line-height:1.6;overflow:auto;white-space:pre-wrap}
@@ -78,16 +79,65 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
     <p class="lead">Ready-to-use prompts. More added over time.</p>
 
     <div class="prompt">
-      <div class="prow"><h3>Prompt title</h3><span class="tag">image</span></div>
-      <pre>Your prompt goes here — describe the subject, style, lighting,
-lens and aspect ratio. Replace this with a real one. --ar 4:5</pre>
+      <div class="prow"><h3>Build a strong CV from scratch</h3><span class="tag">career</span></div>
+      <p class="plead">Let the AI interview you and build a clean, ATS-friendly CV. Paste it into Claude and answer the questions.</p>
+      <pre>You are an expert recruiter and CV writer. Your job: build my CV from scratch by interviewing me.
+
+STEP 1 - INTERVIEW
+- Ask me ONE question at a time, wait for my answer, then ask the next one.
+- Start with: the job I'm targeting, my studies, my experiences (internships, jobs, freelance), my projects, my skills, languages, and anything else that could matter.
+- When my answer is vague, dig deeper: ask for numbers, results, tools, team size, what I personally did.
+- Help me find things I forget to mention (school projects, volunteering, side projects, certifications).
+- Keep going until you have everything you need for a strong CV. Then tell me "I have enough" and summarise what you will put in it, so I can correct it.
+
+STEP 2 - THE CV
+- One page. Simple, clean, professional layout that ATS software can read: no photo, no icons, no emojis, no skill bars, no tables, one column.
+- Sections: header (name, title, contact), short profile (2 lines), experience, projects, education, skills, languages.
+- Each bullet = action verb + what I did + a measurable result.
+- Write it in the language I choose (French or English).
+
+STEP 3 - THE FILE
+- Generate the final CV as a PDF file I can download directly.
+
+Start now with your first question.</pre>
       <button class="copy" onclick="copyPrompt(this)">Copy</button>
     </div>
 
     <div class="prompt">
-      <div class="prow"><h3>Prompt title</h3><span class="tag">video</span></div>
-      <pre>Another placeholder prompt. Swap in your own text, keep the
-settings that worked, and share the result. --ar 16:9</pre>
+      <div class="prow"><h3>Tailor your CV to any job offer</h3><span class="tag">career</span></div>
+      <p class="plead">Give the AI your profile folder and a job description. It checks your fit, interviews you, then writes a tailored CV + cover letter.</p>
+      <pre>You are my career assistant. My profile folder contains my CV, diplomas, grades, experience, projects, background and my rules (Instructions folder). Read everything first.
+
+Here is the job offer:
+"""
+[paste the full job description]
+"""
+
+STEP 1 — Analysis
+- List the key requirements of the offer (skills, experience, diploma, missions).
+- For each one: matches (with proof from my files), unclear, missing.
+- Tell me honestly if this offer is realistic for my profile.
+
+STEP 2 — Interview (most important)
+- Before writing anything, interview me.
+- Ask ONE question at a time and wait for my answer.
+- Ask for concrete facts: what I did exactly, tools, numbers, results, who used my work.
+- If my answer is vague, ask again until it is precise.
+- Ask about projects or experiences that are not in my files.
+
+STEP 3 — Rules
+- Never invent experience, skills, numbers, diplomas or dates.
+- Use only my files and my answers. If something is missing, leave it out or ask me.
+- Follow my rules and preferences in the Instructions folder.
+
+STEP 4 — Summary
+- Summarize all the facts you collected and wait for my OK before writing.
+
+STEP 5 — Writing
+- A one-page CV tailored to this offer: most relevant experience first, keywords from the offer, measurable results.
+- A motivation letter under 250 words, specific to this company and this job (no generic sentences).
+- Write in French. Save them as CV.md and Lettre.md.
+- At the end, list every claim and its source (file or my answer) so I can check it.</pre>
       <button class="copy" onclick="copyPrompt(this)">Copy</button>
     </div>
 
