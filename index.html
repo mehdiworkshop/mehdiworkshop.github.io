@@ -17,11 +17,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .wrap{max-width:980px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 a{color:inherit}
 .g{color:var(--green)}
-.kick{font-family:Mono;font-weight:700;color:var(--green);letter-spacing:.04em;font-size:15px;text-transform:none}
+.kick{font-family:Mono;font-weight:700;color:var(--green);letter-spacing:.04em;font-size:15px}
 
 /* HERO */
 header{padding:90px 0 54px}
-h1{font-weight:850;letter-spacing:-.04em;line-height:.98;font-size:clamp(58px,12vw,120px);margin:18px 0 0}
+h1{font-weight:850;letter-spacing:-.04em;line-height:.98;font-size:clamp(58px,12vw,120px);margin:0}
 .role{font-size:clamp(19px,3vw,30px);font-weight:700;letter-spacing:-.02em;margin-top:22px;max-width:640px}
 .cta{display:inline-block;margin-top:34px;padding:16px 30px;border-radius:18px;background:var(--ink);color:#F6EFE2;
   font-weight:800;letter-spacing:-.01em;font-size:18px;text-decoration:none;transition:transform .15s ease}
@@ -30,35 +30,30 @@ h1{font-weight:850;letter-spacing:-.04em;line-height:.98;font-size:clamp(58px,12
 /* SECTIONS */
 section{padding:50px 0;border-top:2px solid var(--line)}
 h2{font-weight:850;letter-spacing:-.03em;font-size:clamp(32px,5vw,52px);margin:10px 0 4px}
-.lead{color:var(--muted);font-size:17px;margin-bottom:30px}
+.lead{color:var(--muted);font-size:17px;margin-bottom:34px}
 
-/* PROMPTS */
-.prompt{border-top:2px solid var(--line);padding:26px 0}
-.prompt:last-child{border-bottom:2px solid var(--line)}
-.prow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
-.prompt h3{font-size:28px;font-weight:800;letter-spacing:-.02em}
-.plead{color:var(--muted);font-size:15px;margin:-4px 0 14px;max-width:640px}
-.tag{font-family:Mono;font-size:13px;color:var(--green);border:1.5px solid var(--green);border-radius:999px;padding:3px 12px;white-space:nowrap}
-pre{font-family:Mono;background:var(--ink);color:#EFE6D6;border-radius:14px;padding:18px 20px;
-  font-size:14.5px;line-height:1.6;overflow:auto;white-space:pre-wrap}
-.copy{margin-top:12px;font-family:Mono;background:transparent;border:1.5px solid var(--ink);color:var(--ink);
-  border-radius:10px;padding:8px 18px;cursor:pointer;font-size:13px;font-weight:700;transition:all .15s}
-.copy:hover{background:var(--ink);color:#F6EFE2}
-.more{font-family:Mono;color:var(--muted);font-size:14px;margin-top:22px}
-
-/* GALLERY */
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.card{background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s ease,border-color .15s ease}
-.card:hover{transform:translateY(-3px);border-color:var(--green)}
-.card .ph{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;text-align:center;
-  font-family:Mono;font-size:13px;color:var(--muted);padding:14px}
-.card .body{padding:12px 16px;border-top:2px solid var(--line)}
-.card h3{font-size:17px;font-weight:800;letter-spacing:-.01em}
-.card p{color:var(--muted);font-size:13px}
+/* PROMPT CARDS */
+.pgrid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.pcard{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:28px 26px;
+  display:flex;flex-direction:column;transition:border-color .15s ease,transform .15s ease}
+.pcard:hover{border-color:var(--green);transform:translateY(-2px)}
+.sticker{width:56px;height:56px;border-radius:16px;background:var(--ink);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.sticker svg{width:28px;height:28px;stroke:#EFE6D6;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pcard .badge{font-family:Mono;font-size:12px;color:var(--green);border:1.5px solid var(--green);border-radius:999px;padding:3px 11px;align-self:flex-start;margin-bottom:12px}
+.pcard h3{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px;line-height:1.1}
+.pdesc{color:var(--muted);font-size:15.5px;margin-bottom:22px;flex:1}
+.pactions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font-family:Mono;font-weight:700;font-size:13px;border-radius:11px;padding:10px 18px;cursor:pointer;
+  border:1.5px solid var(--ink);background:var(--ink);color:#F6EFE2;transition:all .15s}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+pre{font-family:Mono;background:var(--ink);color:#EFE6D6;border-radius:14px;padding:18px 20px;margin-top:18px;
+  font-size:13.5px;line-height:1.6;overflow:auto;white-space:pre-wrap}
+pre.hidden{display:none}
 
 /* FOOT */
-footer{padding:46px 0 70px;border-top:2px solid var(--line);font-family:Mono;color:var(--muted);
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:15px}
+footer{padding:46px 0 70px;border-top:2px solid var(--line);font-family:Mono;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 footer a{color:var(--green);text-decoration:none;font-weight:700}
 </style>
 </head>
@@ -76,12 +71,22 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
   <div class="wrap">
     <div class="kick">// copy-paste</div>
     <h2>Prompts</h2>
-    <p class="lead">Ready-to-use prompts. More added over time.</p>
+    <p class="lead">Ready-to-use prompts. Read what each one does, then reveal &amp; copy it.</p>
 
-    <div class="prompt">
-      <div class="prow"><h3>Build a strong CV from scratch</h3><span class="tag">career</span></div>
-      <p class="plead">Let the AI interview you and build a clean, ATS-friendly CV. Paste it into Claude and answer the questions.</p>
-      <pre>You are an expert recruiter and CV writer. Your job: build my CV from scratch by interviewing me.
+    <div class="pgrid">
+
+      <article class="pcard">
+        <div class="sticker" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
+        </div>
+        <span class="badge">career</span>
+        <h3>Build a strong CV from scratch</h3>
+        <p class="pdesc">The AI interviews you one question at a time, digs for real numbers and results, then writes a clean, ATS-friendly one-page CV and exports it as a PDF.</p>
+        <div class="pactions">
+          <button class="btn" onclick="togglePrompt(this)">View prompt</button>
+          <button class="btn ghost" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <pre class="hidden">You are an expert recruiter and CV writer. Your job: build my CV from scratch by interviewing me.
 
 STEP 1 - INTERVIEW
 - Ask me ONE question at a time, wait for my answer, then ask the next one.
@@ -100,13 +105,20 @@ STEP 3 - THE FILE
 - Generate the final CV as a PDF file I can download directly.
 
 Start now with your first question.</pre>
-      <button class="copy" onclick="copyPrompt(this)">Copy</button>
-    </div>
+      </article>
 
-    <div class="prompt">
-      <div class="prow"><h3>Tailor your CV to any job offer</h3><span class="tag">career</span></div>
-      <p class="plead">Give the AI your profile folder and a job description. It checks your fit, interviews you, then writes a tailored CV + cover letter.</p>
-      <pre>You are my career assistant. My profile folder contains my CV, diplomas, grades, experience, projects, background and my rules (Instructions folder). Read everything first.
+      <article class="pcard">
+        <div class="sticker" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+        </div>
+        <span class="badge">career</span>
+        <h3>Tailor your CV to any job offer</h3>
+        <p class="pdesc">Give the AI your profile folder and a job description. It checks your real fit (matches / missing), interviews you, then writes a tailored CV and a cover letter — with every claim sourced.</p>
+        <div class="pactions">
+          <button class="btn" onclick="togglePrompt(this)">View prompt</button>
+          <button class="btn ghost" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <pre class="hidden">You are my career assistant. My profile folder contains my CV, diplomas, grades, experience, projects, background and my rules (Instructions folder). Read everything first.
 
 Here is the job offer:
 """
@@ -138,37 +150,27 @@ STEP 5 — Writing
 - A motivation letter under 250 words, specific to this company and this job (no generic sentences).
 - Write in French. Save them as CV.md and Lettre.md.
 - At the end, list every claim and its source (file or my answer) so I can check it.</pre>
-      <button class="copy" onclick="copyPrompt(this)">Copy</button>
-    </div>
+      </article>
 
-    <p class="more">+ More prompts coming soon.</p>
-  </div>
-</section>
-
-<section id="gallery">
-  <div class="wrap">
-    <div class="kick">// work</div>
-    <h2>Projects</h2>
-    <p class="lead">Placeholders for upcoming projects. Replace the images in <strong>images/</strong> and the titles below.</p>
-    <div class="grid">
-      <div class="card"><div class="ph">Add image →<br>images/01.jpg</div><div class="body"><h3>Project title</h3><p>short description</p></div></div>
-      <div class="card"><div class="ph">Add image →<br>images/02.jpg</div><div class="body"><h3>Project title</h3><p>short description</p></div></div>
-      <div class="card"><div class="ph">Add image →<br>images/03.jpg</div><div class="body"><h3>Project title</h3><p>short description</p></div></div>
-      <div class="card"><div class="ph">Add image →<br>images/04.jpg</div><div class="body"><h3>Project title</h3><p>short description</p></div></div>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap" style="display:flex;justify-content:space-between;width:100%;max-width:980px">
+  <div class="wrap">
     <span>@mehdiworkshop</span>
     <span>Instagram · <a href="https://instagram.com/mehdiworkshop" target="_blank" rel="noopener">follow →</a></span>
   </div>
 </footer>
 
 <script>
+function togglePrompt(btn){
+  const pre = btn.closest('.pcard').querySelector('pre');
+  const shown = !pre.classList.toggle('hidden');
+  btn.textContent = shown ? 'Hide prompt' : 'View prompt';
+}
 function copyPrompt(btn){
-  const text = btn.parentElement.querySelector('pre').innerText;
+  const text = btn.closest('.pcard').querySelector('pre').innerText;
   navigator.clipboard.writeText(text).then(()=>{
     const old = btn.textContent; btn.textContent = 'Copied ✓';
     setTimeout(()=>btn.textContent = old, 1500);
