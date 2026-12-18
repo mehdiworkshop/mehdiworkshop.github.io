@@ -21,6 +21,13 @@
   .links a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(26,22,48,.12)}
   .links a .i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:#efe9ff}
   .links a .ar{margin-left:auto;color:#a39fb8}
+  .sect{margin-top:30px;text-align:left}
+  .sect .h{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8b86a0;margin:0 4px 10px}
+  .chip{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:13px 16px;margin-bottom:9px;box-shadow:0 4px 14px rgba(26,22,48,.05)}
+  .chip b{font-weight:600;font-size:15px}
+  .chip span{display:block;color:#6a6385;font-size:13px;margin-top:2px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+  .tags b{font-weight:600;font-size:12px;background:rgba(255,255,255,.7);border-radius:999px;padding:5px 11px;color:#524c6b}
   .foot{margin-top:28px;color:#8b86a0;font-size:13px}
 </style></head>
 <body>
@@ -36,6 +43,40 @@
     <a href="#"><span class="i">📄</span> Mon CV (PDF) <span class="ar">→</span></a>
     <a href="#"><span class="i">✉️</span> Me contacter <span class="ar">→</span></a>
   </div>
+  <div class="sect"><div class="h">Projets en vedette</div>
+    <div class="chip"><b>🏢 Jumeau numérique de bâtiments</b><span>Dashboards temps réel + assistant IA local · Python, IoT, LLM locaux</span></div>
+    <div class="chip"><b>🤖 Équipe d'agents de code</b><span>Des agents qui écrivent, relisent et testent en boucle · LangGraph</span></div>
+    <div class="chip"><b>📷 Pilote d'une caméra non documentée</b><span>Rétro-ingénierie + pilote maison · ESP32, C/C++</span></div>
+  </div>
+  <div class="sect"><div class="h">Parcours</div>
+    <div class="chip"><b>Stage R&amp;D — labo de recherche · 2026</b><span>Prototype → jumeau numérique complet de bâtiments</span></div>
+    <div class="chip"><b>M.Sc. Informatique — IA · 2024–26</b><span>IA pour l'industrie connectée · Paris (en anglais)</span></div>
+  </div>
+  <div class="tags"><b>Python</b><b>JavaScript</b><b>React</b><b>C/C++</b><b>Docker</b><b>PyTorch</b><b>Linux</b><b>IoT</b></div>
   <div class="foot">© 2026 Mehdi · Paris &amp; Alger</div>
 </div>
+
+<style id="__cpw-style">
+#__cpw-btn{position:fixed;right:16px;bottom:16px;z-index:2147483647;
+  font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  background:#0F5A43;color:#fff;border:none;border-radius:999px;padding:13px 20px;cursor:pointer;
+  box-shadow:0 10px 28px rgba(0,0,0,.28);display:inline-flex;align-items:center;gap:8px;
+  -webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .2s ease}
+#__cpw-btn:hover{transform:translateY(-1px)}
+#__cpw-btn:active{transform:scale(.97)}
+#__cpw-btn.__ok{background:#117a57}
+@media print{#__cpw-btn{display:none}}
+</style>
+<button id="__cpw-btn" type="button" aria-label="Copier le prompt de ce modèle">📋 Copier le prompt</button>
+<script>(function(){
+  var P="Tu es un développeur web senior. Tu vas créer mon portfolio personnel à partir d'un modèle HTML, sans que j'aie à écrire une seule ligne de code.\n\nÉTAPE 1 — INTERVIEW\n- Pose-moi UNE seule question à la fois, puis attends ma réponse avant la suivante.\n- Récolte : mon nom (prénom affiché), mon titre (ex: étudiant en informatique), une phrase de bio, mes projets (titre + 1 phrase + technologies utilisées), mes compétences/outils, ma formation, et mes liens (email, GitHub, LinkedIn, CV).\n- Si une réponse est vague, creuse : chiffres, résultats concrets, technologies.\n- N'invente JAMAIS un projet, une expérience, un chiffre ou un diplôme. Utilise uniquement mes réponses ; si une info manque, laisse-la de côté ou demande-la-moi.\n\nÉTAPE 2 — PERSONNALISATION\n- Reprends le modèle HTML fourni ci-dessous et remplace TOUT le contenu de démonstration par mes vraies informations.\n- Garde le style, la mise en page et les polices du modèle : ne casse pas le design.\n- Tout doit rester dans UN seul fichier index.html (le CSS reste inclus dans le fichier).\n\nÉTAPE 3 — LE FICHIER\n- Donne-moi le fichier index.html final, complet, prêt à télécharger.\n- Puis rappelle-moi en une ligne : créer un dépôt GitHub nommé « monpseudo.github.io », y déposer ce fichier index.html, et mon site sera en ligne sur https://monpseudo.github.io.\n\nVoici le modèle à personnaliser :\n--- DÉBUT DU MODÈLE (index.html) ---\n<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Mehdi<\/title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\">\n<style>\n  :root{--fg:#1a1630}\n  *{margin:0;padding:0;box-sizing:border-box}\n  body{font-family:\"Outfit\",system-ui,sans-serif;color:var(--fg);min-height:100vh;\n    background:#efe9ff;background-image:radial-gradient(700px 500px at 50% -10%,#c9b8ff,transparent),radial-gradient(600px 500px at 100% 110%,#ffcce0,transparent)}\n  .wrap{max-width:460px;margin:0 auto;padding:60px 24px 70px;text-align:center}\n  .pfp{width:108px;height:108px;border-radius:50%;margin:0 auto;background:linear-gradient(135deg,#7b5cff,#ff77c2);display:grid;place-items:center;color:#fff;font-size:44px;font-weight:700;box-shadow:0 12px 30px rgba(123,92,255,.35);border:4px solid #fff}\n  h1{font-size:28px;font-weight:700;margin-top:18px}\n  .role{color:#6a6385;font-size:16px;font-weight:500;margin-top:4px}\n  .badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#188a5a;background:#dcf7e8;border-radius:999px;padding:5px 13px;margin-top:14px}\n  .badge::before{content:\"\";width:7px;height:7px;border-radius:50%;background:#19b26b}\n  .links{margin-top:28px;display:flex;flex-direction:column;gap:13px}\n  .links a{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:17px 22px;text-decoration:none;color:var(--fg);font-weight:600;font-size:16px;backdrop-filter:blur(8px);transition:.18s;box-shadow:0 4px 14px rgba(26,22,48,.06)}\n  .links a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(26,22,48,.12)}\n  .links a .i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:#efe9ff}\n  .links a .ar{margin-left:auto;color:#a39fb8}\n  .sect{margin-top:30px;text-align:left}\n  .sect .h{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8b86a0;margin:0 4px 10px}\n  .chip{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:13px 16px;margin-bottom:9px;box-shadow:0 4px 14px rgba(26,22,48,.05)}\n  .chip b{font-weight:600;font-size:15px}\n  .chip span{display:block;color:#6a6385;font-size:13px;margin-top:2px}\n  .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}\n  .tags b{font-weight:600;font-size:12px;background:rgba(255,255,255,.7);border-radius:999px;padding:5px 11px;color:#524c6b}\n  .foot{margin-top:28px;color:#8b86a0;font-size:13px}\n<\/style><\/head>\n<body>\n<div class=\"wrap\">\n  <div class=\"pfp\">M<\/div>\n  <h1>Mehdi<\/h1>\n  <div class=\"role\">Étudiant en informatique · Dev · IA<\/div>\n  <div class=\"badge\">Disponible pour un stage<\/div>\n  <div class=\"links\">\n    <a href=\"#\"><span class=\"i\">🧩<\/span> Mes projets <span class=\"ar\">→<\/span><\/a>\n    <a href=\"#\"><span class=\"i\">💻<\/span> GitHub <span class=\"ar\">→<\/span><\/a>\n    <a href=\"#\"><span class=\"i\">💼<\/span> LinkedIn <span class=\"ar\">→<\/span><\/a>\n    <a href=\"#\"><span class=\"i\">📄<\/span> Mon CV (PDF) <span class=\"ar\">→<\/span><\/a>\n    <a href=\"#\"><span class=\"i\">✉️<\/span> Me contacter <span class=\"ar\">→<\/span><\/a>\n  <\/div>\n  <div class=\"sect\"><div class=\"h\">Projets en vedette<\/div>\n    <div class=\"chip\"><b>🏢 Jumeau numérique de bâtiments<\/b><span>Dashboards temps réel + assistant IA local · Python, IoT, LLM locaux<\/span><\/div>\n    <div class=\"chip\"><b>🤖 Équipe d'agents de code<\/b><span>Des agents qui écrivent, relisent et testent en boucle · LangGraph<\/span><\/div>\n    <div class=\"chip\"><b>📷 Pilote d'une caméra non documentée<\/b><span>Rétro-ingénierie + pilote maison · ESP32, C/C++<\/span><\/div>\n  <\/div>\n  <div class=\"sect\"><div class=\"h\">Parcours<\/div>\n    <div class=\"chip\"><b>Stage R&amp;D — labo de recherche · 2026<\/b><span>Prototype → jumeau numérique complet de bâtiments<\/span><\/div>\n    <div class=\"chip\"><b>M.Sc. Informatique — IA · 2024–26<\/b><span>IA pour l'industrie connectée · Paris (en anglais)<\/span><\/div>\n  <\/div>\n  <div class=\"tags\"><b>Python<\/b><b>JavaScript<\/b><b>React<\/b><b>C/C++<\/b><b>Docker<\/b><b>PyTorch<\/b><b>Linux<\/b><b>IoT<\/b><\/div>\n  <div class=\"foot\">© 2026 Mehdi · Paris &amp; Alger<\/div>\n<\/div>\n<\/body><\/html>\n\n--- FIN DU MODÈLE ---\n\nCommence maintenant par ta première question.";
+  var b=document.getElementById('__cpw-btn');if(!b)return;
+  var orig=b.textContent;
+  function flash(t){b.textContent=t;b.classList.add('__ok');setTimeout(function(){b.textContent=orig;b.classList.remove('__ok');},1700);}
+  function legacy(){try{var ta=document.createElement('textarea');ta.value=P;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,P.length);var ok=document.execCommand('copy');document.body.removeChild(ta);flash(ok?'\u2713 Copi\u00e9 !':'Copie refus\u00e9e');}catch(e){flash('Copie refus\u00e9e');}}
+  b.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(P).then(function(){flash('\u2713 Copi\u00e9 !');},legacy);}
+    else{legacy();}
+  });
+})();</script>
 </body></html>

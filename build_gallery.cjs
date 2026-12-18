@@ -1,12 +1,15 @@
 // Builds the portfolio-templates gallery for mehdiworkshop.github.io:
-//  1) viewport (not full-page) thumbnails -> templates/thumbs/<m>.jpg  (downscaled via ffmpeg)
-//  2) gallery-data.js  (window.MODELS = { "<m>": "<prompt header + code>" })  -> synchronous copy
-//  3) gallery-cards.html  (the <article> cards to inject into index.html)
+//  source of truth = ../To-Do/2026-12-16_Free-Portfolio/.studio/models/<m>/index.html  (CLEAN masters)
+//  1) templates/<m>/index.html  = CLEAN master + injected in-preview "Copier le prompt" widget
+//  2) templates/thumbs/<m>.jpg  = viewport thumbnail of the CLEAN master (no widget)
+//  3) gallery-data.js           = window.MODELS = { "<m>": "<prompt header + CLEAN code>" } (home-page copy)
+//  4) gallery-cards.html        = the <article> cards injected into index.html
 const { chromium } = require('playwright');
 const fs = require('fs'); const path = require('path');
 const { execFileSync } = require('child_process');
 
 const ROOT = __dirname;
+const SRC = path.join(ROOT, '..', 'To-Do', '2026-12-16_Free-Portfolio', '.studio', 'models');
 const TPL = path.join(ROOT, 'templates');
 const THUMBS = path.join(TPL, 'thumbs');
 const TMP = '/tmp/claude-1000/s/483857400634/scratchpad/thumbshot';
@@ -63,6 +66,37 @@ Voici le modèle à personnaliser :
 `;
 const PROMPT_FOOTER = `\n--- FIN DU MODÈLE ---\n\nCommence maintenant par ta première question.`;
 
+// In-preview floating "Copier le prompt" widget. `prompt` is embedded as a JSON string,
+// with </ escaped so an embedded </script>/</html> can't break out of this <script>.
+function widget(prompt) {
+  const js = JSON.stringify(prompt).replace(/<\//g, '<\\/');
+  return `
+<style id="__cpw-style">
+#__cpw-btn{position:fixed;right:16px;bottom:16px;z-index:2147483647;
+  font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  background:#0F5A43;color:#fff;border:none;border-radius:999px;padding:13px 20px;cursor:pointer;
+  box-shadow:0 10px 28px rgba(0,0,0,.28);display:inline-flex;align-items:center;gap:8px;
+  -webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .2s ease}
+#__cpw-btn:hover{transform:translateY(-1px)}
+#__cpw-btn:active{transform:scale(.97)}
+#__cpw-btn.__ok{background:#117a57}
+@media print{#__cpw-btn{display:none}}
+</style>
+<button id="__cpw-btn" type="button" aria-label="Copier le prompt de ce modèle">📋 Copier le prompt</button>
+<script>(function(){
+  var P=${js};
+  var b=document.getElementById('__cpw-btn');if(!b)return;
+  var orig=b.textContent;
+  function flash(t){b.textContent=t;b.classList.add('__ok');setTimeout(function(){b.textContent=orig;b.classList.remove('__ok');},1700);}
+  function legacy(){try{var ta=document.createElement('textarea');ta.value=P;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,P.length);var ok=document.execCommand('copy');document.body.removeChild(ta);flash(ok?'\\u2713 Copi\\u00e9 !':'Copie refus\\u00e9e');}catch(e){flash('Copie refus\\u00e9e');}}
+  b.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(P).then(function(){flash('\\u2713 Copi\\u00e9 !');},legacy);}
+    else{legacy();}
+  });
+})();</script>
+`;
+}
+
 (async () => {
   const data = {};
   const cards = [];
@@ -70,18 +104,28 @@ const PROMPT_FOOTER = `\n--- FIN DU MODÈLE ---\n\nCommence maintenant par ta pr
   const page = await browser.newPage({ viewport: { width: 1280, height: 820 }, deviceScaleFactor: 1 });
 
   for (const [m, title, desc] of MODELS) {
-    const file = path.join(TPL, m, 'index.html');
-    const html = fs.readFileSync(file, 'utf8');
-    data[m] = PROMPT_HEADER + html + PROMPT_FOOTER;
+    const srcFile = path.join(SRC, m, 'index.html');
+    const clean = fs.readFileSync(srcFile, 'utf8');
+    const prompt = PROMPT_HEADER + clean + PROMPT_FOOTER;
+    data[m] = prompt; // home-page copy uses CLEAN code (no widget)
 
-    await page.goto('file://' + file, { waitUntil: 'networkidle' });
+    // served preview = clean master + widget injected before </body>
+    const served = clean.includes('</body>')
+      ? clean.replace('</body>', widget(prompt) + '</body>')
+      : clean + widget(prompt);
+    const outDir = path.join(TPL, m);
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, 'index.html'), served);
+
+    // thumbnail from the CLEAN master (widget not shown)
+    await page.goto('file://' + srcFile, { waitUntil: 'networkidle' });
     await page.waitForTimeout(450); // let webfonts settle
     const png = path.join(TMP, m + '.png');
     await page.screenshot({ path: png, clip: { x: 0, y: 0, width: 1280, height: 800 } });
     const jpg = path.join(THUMBS, m + '.jpg');
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-vf', 'scale=760:-1', '-q:v', '4', jpg]);
     const kb = (fs.statSync(jpg).size / 1024).toFixed(0);
-    console.log(`thumb ${m} ok (${kb} KB)`);
+    console.log(`${m} ok — thumb ${kb} KB, served ${(served.length/1024).toFixed(0)} KB`);
 
     cards.push(
 `      <article class="pcard tcard reveal" data-model="${m}">
