@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehdi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--fg:#17171c;--mut:#6a6a73;--acc:#6d4bff;--line:#eceaf3;--card:#fff}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Figtree",system-ui,sans-serif;color:var(--fg);
+    background:#faf9fe;background-image:radial-gradient(600px 380px at 8% -4%,#d9ccff88,transparent),radial-gradient(560px 420px at 102% 2%,#ffd1e888,transparent)}
+  .wrap{max-width:860px;margin:0 auto;padding:68px 26px 90px}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .top .lg{font-weight:800;font-size:19px;display:flex;align-items:center;gap:9px}
+  .top .lg i{width:30px;height:30px;border-radius:9px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:15px}
+  .top .r a{color:var(--mut);text-decoration:none;margin-left:18px;font-size:14px;font-weight:500}
+  .hero{margin:52px 0 0}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--acc);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+  .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#19b26b}
+  h1{font-size:clamp(40px,7vw,66px);font-weight:800;letter-spacing:-.03em;line-height:1.04;margin:18px 0 0}
+  h1 .g{background:linear-gradient(90deg,var(--acc),#c050d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--mut);font-size:18px;margin-top:16px;max-width:48ch;line-height:1.6}
+  .cta{display:flex;gap:11px;margin-top:24px;flex-wrap:wrap}
+  .cta a{text-decoration:none;font-weight:600;font-size:14px;padding:12px 22px;border-radius:12px}
+  .cta a.p{background:var(--acc);color:#fff;box-shadow:0 8px 22px rgba(109,75,255,.3)}
+  .cta a.o{background:#fff;border:1px solid var(--line);color:var(--fg)}
+  .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:56px 2px 16px;font-weight:600}
+  .projs{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(109,75,255,.12)}
+  .card .ic{width:42px;height:42px;border-radius:12px;background:#f1ecff;color:var(--acc);display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+  .card h3{font-size:18px;font-weight:700}.card p{color:var(--mut);font-size:14px;margin-top:5px}
+  .card .tg{margin-top:13px;display:flex;gap:6px;flex-wrap:wrap}.card .tg span{font-size:12px;color:var(--mut);background:#f4f2fb;border-radius:6px;padding:4px 9px}
+  .skills{display:flex;flex-wrap:wrap;gap:8px}.skills span{font-size:14px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px}
+  @media(max-width:620px){.projs{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="lg"><i>M</i>Mehdi</div><div class="r"><a href="#">Projets</a><a href="#">Contact</a></div></div>
+  <div class="hero"><span class="pill">Disponible pour un stage</span>
+    <h1>Je construis des <span class="g">systèmes</span>,<br>du hardware à l'IA.</h1>
+    <p class="lead">Étudiant en informatique. Du jumeau numérique de bâtiments à des agents qui écrivent leur propre code.</p>
+    <div class="cta"><a class="p" href="#">Voir mes projets</a><a class="o" href="#">Mon CV</a></div>
+  </div>
+  <div class="k">Projets</div>
+  <div class="projs">
+    <div class="card"><div class="ic">01</div><h3>Jumeau numérique</h3><p>Dashboards temps réel + assistant IA local.</p><div class="tg"><span>Python</span><span>React</span><span>IoT</span></div></div>
+    <div class="card"><div class="ic">02</div><h3>Agents de code</h3><p>Écrivent, relisent et testent du code en boucle.</p><div class="tg"><span>LLM</span><span>LangGraph</span></div></div>
+    <div class="card"><div class="ic">03</div><h3>Lecteur Arduino</h3><p>Lecteur basse conso sur microcontrôleur.</p><div class="tg"><span>C</span><span>Embarqué</span></div></div>
+    <div class="card"><div class="ic">04</div><h3>Sites business</h3><p>Sites vitrines pour des PME, freelance.</p><div class="tg"><span>PHP</span><span>WordPress</span></div></div>
+  </div>
+  <div class="k">Outils</div>
+  <div class="skills"><span>Python</span><span>JavaScript</span><span>React</span><span>C/C++</span><span>Docker</span><span>PyTorch</span></div>
+</div>
+</body></html>

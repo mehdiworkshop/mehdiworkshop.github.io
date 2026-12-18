@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehdi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0e1113;--fg:#e8ecee;--mut:#868f94;--acc:#4bd1b0;--line:#21272b;--card:#15191c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Sora",system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+  .wrap{max-width:740px;margin:0 auto;padding:68px 26px 90px}
+  .head{display:flex;gap:20px;align-items:center;margin-bottom:52px}
+  .head .pfp{width:78px;height:78px;border-radius:22px;flex:none;background:linear-gradient(135deg,var(--acc),#3a8fd1);display:grid;place-items:center;font-weight:700;font-size:30px;color:#08261f}
+  .head h1{font-size:34px;font-weight:700;letter-spacing:-.02em}
+  .head p{color:var(--mut);margin-top:4px}
+  .head .links{margin-top:12px;display:flex;gap:9px}
+  .head .links a{font-size:12.5px;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+  .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:24px}
+  .tl{position:relative;padding-left:32px}
+  .tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .ev{position:relative;padding-bottom:28px}
+  .ev::before{content:"";position:absolute;left:-29px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+  .ev .yr{font-size:13px;color:var(--acc);font-weight:600}
+  .ev h3{font-size:19px;font-weight:700;margin-top:2px}
+  .ev p{color:var(--mut);font-size:14.5px;margin-top:3px}
+  .ev .tg{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+  .ev .tg span{font-size:12px;color:var(--acc);background:rgba(75,209,176,.1);border-radius:6px;padding:4px 9px}
+  .skills{display:flex;flex-wrap:wrap;gap:8px}
+  .skills span{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="head"><div class="pfp">M</div><div><h1>Mehdi</h1><p>Étudiant en informatique · Développeur · IA</p><div class="links"><a href="#">Email</a><a href="#">GitHub</a><a href="#">CV</a></div></div></div>
+  <div class="k">Parcours &amp; projets</div>
+  <div class="tl">
+    <div class="ev"><div class="yr">2026</div><h3>Jumeau numérique de campus</h3><p>Dashboards temps réel + assistant IA local pour bâtiments intelligents.</p><div class="tg"><span>Python</span><span>React</span><span>IoT</span></div></div>
+    <div class="ev"><div class="yr">2025</div><h3>Agents de code</h3><p>Une équipe d'agents qui écrivent, relisent et testent du code en boucle.</p><div class="tg"><span>LLM</span><span>LangGraph</span></div></div>
+    <div class="ev"><div class="yr">2025</div><h3>Lecteur de musique Arduino</h3><p>Un lecteur basse consommation tenant dans un microcontrôleur.</p><div class="tg"><span>C</span><span>Embarqué</span></div></div>
+    <div class="ev"><div class="yr">2024</div><h3>Sites vitrines — freelance</h3><p>Sites de vente pour des PME (équipement, formation, BTP).</p><div class="tg"><span>PHP</span><span>WordPress</span></div></div>
+  </div>
+  <div class="k" style="margin-top:18px">Outils</div>
+  <div class="skills"><span>Python</span><span>JavaScript</span><span>React</span><span>C/C++</span><span>Docker</span><span>PyTorch</span></div>
+</div>
+</body></html>

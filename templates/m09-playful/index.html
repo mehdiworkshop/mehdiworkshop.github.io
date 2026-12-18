@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehdi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fdf6ee;--ink:#231b2e;--p:#f24e7a;--o:#ff9d42;--v:#6c4bf5;--g:#15b8a0;--line:#eadfd2}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:880px;margin:0 auto;padding:40px 22px 90px}
+  .nav{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+  .nav .logo{background:var(--v);color:#fff;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;transform:rotate(-5deg)}
+  .nav .r{display:flex;gap:18px;font-size:15px}
+  .hero{margin:46px 0 10px}
+  h1{font-size:clamp(50px,11vw,96px);font-weight:800;letter-spacing:-.03em;line-height:.98}
+  h1 .a{color:var(--p)}
+  .role{font-size:19px;font-weight:500;color:#6b5f78;margin-top:14px;max-width:40ch}
+  .cta{display:flex;gap:11px;margin-top:24px;flex-wrap:wrap}
+  .cta a{text-decoration:none;font-weight:700;padding:12px 22px;border-radius:14px;color:#fff;border:2px solid var(--ink)}
+  .cta a:nth-child(1){background:var(--p)}.cta a:nth-child(2){background:#fff;color:var(--ink)}.cta a:nth-child(3){background:#fff;color:var(--ink)}
+  h2{font-size:26px;font-weight:800;margin:58px 0 18px}
+  .projs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .p{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:22px;box-shadow:5px 5px 0 var(--ink)}
+  .p .dot{width:36px;height:36px;border-radius:11px;background:var(--g)}
+  .p:nth-child(2) .dot{background:var(--o)}.p:nth-child(3) .dot{background:var(--p)}.p:nth-child(4) .dot{background:var(--v)}
+  .p h3{font-size:19px;font-weight:700;margin:12px 0 4px}
+  .p p{color:#6b5f78;font-size:14px;font-weight:500}
+  .p .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .p .tg span{font-size:12px;font-weight:600;border:2px solid var(--ink);border-radius:999px;padding:3px 10px}
+  .skills{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+  .skills span{font-weight:700;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;box-shadow:3px 3px 0 var(--ink)}
+  @media(max-width:620px){.projs{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="nav"><div class="logo">M</div><div class="r"><span>Projets</span><span>Contact</span></div></div>
+  <div class="hero"><h1>Moi c'est <span class="a">Mehdi</span></h1><div class="role">Étudiant en info, développeur, et fan de projets un peu bizarres — du hardware à l'IA.</div>
+    <div class="cta"><a href="#">Me contacter</a><a href="#">GitHub</a><a href="#">Mon CV</a></div></div>
+  <h2>Mes projets</h2>
+  <div class="projs">
+    <div class="p"><div class="dot"></div><h3>Jumeau numérique</h3><p>Dashboards temps réel + IA locale.</p><div class="tg"><span>Python</span><span>React</span></div></div>
+    <div class="p"><div class="dot"></div><h3>Agents de code</h3><p>Ils écrivent et testent tout seuls.</p><div class="tg"><span>LLM</span><span>LangGraph</span></div></div>
+    <div class="p"><div class="dot"></div><h3>Music Player</h3><p>Sur un tout petit microcontrôleur.</p><div class="tg"><span>C</span><span>Arduino</span></div></div>
+    <div class="p"><div class="dot"></div><h3>Sites business</h3><p>Vitrines PME en freelance.</p><div class="tg"><span>PHP</span><span>WordPress</span></div></div>
+  </div>
+  <h2 style="margin-top:52px">Ma stack</h2>
+  <div class="skills"><span>Python</span><span>JavaScript</span><span>React</span><span>C/C++</span><span>Docker</span><span>PyTorch</span></div>
+</div>
+</body></html>

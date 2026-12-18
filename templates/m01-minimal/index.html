@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehdi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--fg:#1a1a1a;--mut:#8a8a8a;--line:#ececec;--acc:#1a1a1a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Inter Tight",system-ui,sans-serif;color:var(--fg);background:#fcfcfc;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:640px;margin:0 auto;padding:140px 28px 110px}
+  header{margin-bottom:84px}
+  .avail{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:28px}
+  .avail::before{content:"";width:7px;height:7px;border-radius:50%;background:#12b76a}
+  h1{font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+  .role{font-size:18px;color:var(--mut);margin-top:16px;max-width:34ch;line-height:1.6}
+  .links{margin-top:30px;display:flex;gap:22px;flex-wrap:wrap}
+  .links a{font-size:15px;text-decoration:none;color:var(--fg);position:relative}
+  .links a::after{content:"↗";font-size:11px;color:var(--mut);margin-left:3px;vertical-align:top}
+  .links a:hover{color:var(--mut)}
+  section{margin-bottom:66px}
+  .lbl{font-size:13px;color:var(--mut);margin-bottom:8px}
+  .proj{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-top:1px solid var(--line);align-items:baseline}
+  .proj:last-child{border-bottom:1px solid var(--line)}
+  .proj h3{font-size:17px;font-weight:600}
+  .proj p{color:var(--mut);font-size:14px;margin-top:3px}
+  .yr{color:#bcbcbc;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .skills{display:flex;flex-wrap:wrap;gap:6px 18px}
+  .skills span{font-size:14px;color:var(--mut)}
+  footer{color:#bcbcbc;font-size:13px;border-top:1px solid var(--line);padding-top:22px}
+</style></head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="avail">Disponible pour un stage</div>
+    <h1>Mehdi</h1>
+    <p class="role">Étudiant en informatique. Je construis des systèmes complets, du matériel à l'IA par-dessus.</p>
+    <div class="links"><a href="#">Email</a><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">CV</a></div>
+  </header>
+  <section>
+    <div class="lbl">Projets</div>
+    <div class="proj"><div><h3>Jumeau numérique de campus</h3><p>Dashboards temps réel et assistant IA local.</p></div><div class="yr">2026</div></div>
+    <div class="proj"><div><h3>Agents de code</h3><p>Des agents qui écrivent et testent du code en boucle.</p></div><div class="yr">2025</div></div>
+    <div class="proj"><div><h3>Lecteur de musique Arduino</h3><p>Basse consommation, sur microcontrôleur.</p></div><div class="yr">2025</div></div>
+    <div class="proj"><div><h3>Sites vitrines</h3><p>Sites de vente pour des PME, en freelance.</p></div><div class="yr">2024</div></div>
+  </section>
+  <section>
+    <div class="lbl">Outils</div>
+    <div class="skills"><span>Python</span><span>JavaScript</span><span>React</span><span>C / C++</span><span>Docker</span><span>PyTorch</span></div>
+  </section>
+  <footer>Mehdi — Paris &amp; Alger · 2026</footer>
+</div>
+</body></html>

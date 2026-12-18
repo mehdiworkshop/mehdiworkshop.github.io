@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehdi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f6f3ec;--ink:#1c1a15;--mut:#726c5f;--acc:#8a2f23;--line:#ddd5c6}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:840px;margin:0 auto;padding:56px 28px 90px}
+  .masthead{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:20px}
+  .masthead .k{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--mut)}
+  .masthead h1{font-family:"Fraunces",serif;font-size:clamp(56px,11vw,104px);font-weight:600;letter-spacing:-.02em;margin:8px 0 6px}
+  .masthead .sub{font-family:"Fraunces",serif;font-style:italic;font-size:19px;color:var(--mut)}
+  .meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:11px 0;border-bottom:1px solid var(--line)}
+  .lede{columns:2;column-gap:42px;font-size:16px;margin:32px 0 10px;color:#3a362e}
+  .lede p:first-child::first-letter{font-family:"Fraunces",serif;font-size:66px;float:left;line-height:.76;padding:8px 10px 0 0;color:var(--acc);font-weight:600}
+  h2{font-family:"Fraunces",serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:52px 0 16px;border-bottom:1px solid var(--line);padding-bottom:8px}
+  .art{display:grid;grid-template-columns:72px 1fr;gap:22px;padding:17px 0;border-bottom:1px solid var(--line)}
+  .art .yr{font-family:"Fraunces",serif;font-style:italic;font-size:15px;color:var(--mut)}
+  .art h3{font-family:"Fraunces",serif;font-size:23px;font-weight:600}
+  .art p{color:var(--mut);font-size:14.5px;margin-top:2px}
+  .links{text-align:center;margin-top:38px;font-size:14px}
+  .links a{color:var(--acc);text-decoration:none;margin:0 9px;border-bottom:1px solid var(--acc)}
+  @media(max-width:620px){.lede{columns:1}}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="masthead"><div class="k">Portfolio</div><h1>Mehdi</h1><div class="sub">Étudiant en informatique · Développeur · Intelligence artificielle</div></div>
+  <div class="meta"><span>Paris · Alger</span><span>Édition 2026</span><span>Ouvert à un stage</span></div>
+  <div class="lede"><p>Je construis des systèmes complets, du matériel jusqu'à l'intelligence artificielle qui tourne par-dessus. Du jumeau numérique de bâtiments à des agents qui écrivent et testent leur propre code.</p><p>Ce portfolio rassemble une sélection de projets qui mêlent recherche, systèmes embarqués et développement web. Chacun répond à un problème concret, du prototype au produit.</p></div>
+  <h2>Projets sélectionnés</h2>
+  <div class="art"><div class="yr">2026</div><div><h3>Jumeau numérique de campus</h3><p>Dashboards temps réel et assistant IA local pour bâtiments intelligents. Python · React · IoT.</p></div></div>
+  <div class="art"><div class="yr">2025</div><div><h3>Agents de code</h3><p>Une équipe d'agents qui écrivent, relisent et testent du code en boucle. LLMs · LangGraph.</p></div></div>
+  <div class="art"><div class="yr">2025</div><div><h3>Lecteur de musique Arduino</h3><p>Un lecteur basse consommation tenant dans un microcontrôleur. C · Embarqué.</p></div></div>
+  <div class="art"><div class="yr">2024</div><div><h3>Sites vitrines</h3><p>Sites de vente pour des PME, en freelance. WordPress · PHP.</p></div></div>
+  <div class="links"><a href="#">Email</a><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">CV</a></div>
+</div>
+</body></html>

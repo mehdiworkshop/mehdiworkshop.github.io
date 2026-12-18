@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehdi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a192f;--fg:#ccd6f6;--slate:#8892b0;--acc:#64ffda;--card:#112240;--line:#1d2d50}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--slate);line-height:1.6}
+  .wrap{max-width:900px;margin:0 auto;padding:110px 28px 100px}
+  .mono{font-family:"JetBrains Mono",monospace;color:var(--acc);font-size:14px}
+  h1{color:#e6f1ff;font-size:clamp(44px,8vw,72px);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:14px 0 6px}
+  h2{color:var(--slate);font-size:clamp(30px,6vw,46px);font-weight:700;letter-spacing:-.02em}
+  .lead{max-width:56ch;font-size:17px;margin-top:22px}
+  .lead b{color:#ccd6f6;font-weight:500}
+  .links{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .links a{font-family:"JetBrains Mono",monospace;font-size:14px;text-decoration:none;color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:12px 20px;transition:.2s}
+  .links a:hover{background:rgba(100,255,218,.08)}
+  .sec{margin-top:88px}
+  .sec .h{display:flex;align-items:center;gap:16px;color:#e6f1ff;font-size:24px;font-weight:700;margin-bottom:30px}
+  .sec .h .n{font-family:"JetBrains Mono",monospace;color:var(--acc);font-size:17px;font-weight:400}
+  .sec .h::after{content:"";height:1px;background:var(--line);flex:1}
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px;margin-bottom:16px;transition:.2s}
+  .proj:hover{transform:translateY(-4px);border-color:var(--acc)}
+  .proj .k{font-family:"JetBrains Mono",monospace;color:var(--acc);font-size:12px}
+  .proj h3{color:#e6f1ff;font-size:21px;font-weight:600;margin:6px 0}
+  .proj p{font-size:15px}
+  .proj .tg{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--slate);margin-top:14px;display:flex;gap:16px;flex-wrap:wrap}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-family:"JetBrains Mono",monospace;font-size:14px}
+  .grid span::before{content:"▹ ";color:var(--acc)}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="mono">Salut, moi c'est</div>
+  <h1>Mehdi.</h1>
+  <h2>Je construis des systèmes, du hardware à l'IA.</h2>
+  <p class="lead">Étudiant en informatique, je conçois des <b>produits complets</b> — du jumeau numérique de bâtiments à des agents qui écrivent et testent leur propre code. Actuellement à la recherche d'un <b>stage</b>.</p>
+  <div class="links"><a href="#">Email</a><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">CV</a></div>
+
+  <div class="sec"><div class="h"><span class="n">01.</span> Projets</div>
+    <div class="proj"><div class="k">Projet · 2026</div><h3>Jumeau numérique de campus</h3><p>Dashboards temps réel et assistant IA local pour bâtiments intelligents.</p><div class="tg"><span>Python</span><span>React</span><span>FIWARE</span><span>Local LLMs</span></div></div>
+    <div class="proj"><div class="k">Projet · 2025</div><h3>Agents de code</h3><p>Une équipe d'agents qui écrivent, relisent et testent du code en boucle fermée.</p><div class="tg"><span>Python</span><span>LangGraph</span><span>pytest</span></div></div>
+    <div class="proj"><div class="k">Projet · 2025</div><h3>Lecteur de musique Arduino</h3><p>Un lecteur basse consommation tenant dans un microcontrôleur.</p><div class="tg"><span>C</span><span>Embarqué</span></div></div>
+  </div>
+
+  <div class="sec"><div class="h"><span class="n">02.</span> Outils</div>
+    <div class="grid"><span>Python</span><span>JavaScript</span><span>React</span><span>C / C++</span><span>Docker</span><span>PyTorch</span><span>Linux</span><span>Git</span><span>SQL</span></div>
+  </div>
+</div>
+</body></html>

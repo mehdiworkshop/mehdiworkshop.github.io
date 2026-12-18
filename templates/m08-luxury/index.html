@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehdi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0c0c0e;--fg:#ece7dd;--mut:#8b857a;--gold:#c6a35c;--line:#201f1c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+  .wrap{max-width:800px;margin:0 auto;padding:76px 28px 100px}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  .top .g{color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:.05em}
+  h1{font-family:"Cormorant Garamond",serif;font-size:clamp(64px,13vw,124px);font-weight:400;letter-spacing:.01em;line-height:1;margin:64px 0 0}
+  .role{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:24px;margin-top:14px}
+  .rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:38px 0}
+  .links{display:flex;gap:12px;flex-wrap:wrap}
+  .links a{text-decoration:none;color:var(--fg);border:1px solid var(--line);padding:11px 20px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;transition:.2s}
+  .links a:hover{border-color:var(--gold);color:var(--gold)}
+  .k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:70px 0 22px}
+  .proj{display:grid;grid-template-columns:60px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+  .proj:last-of-type{border-bottom:1px solid var(--line)}
+  .proj .no{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold)}
+  .proj h3{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:400}
+  .proj p{color:var(--mut);font-size:14.5px;margin-top:4px}
+  .proj .tg{color:var(--mut);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:9px}
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .skills span{font-size:12px;letter-spacing:.08em;color:var(--mut);border:1px solid var(--line);padding:8px 16px}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="g">Mehdi</span><span>Portfolio — MMXXVI</span></div>
+  <h1>Mehdi</h1>
+  <div class="role">Étudiant en informatique · Développeur · Intelligence artificielle</div>
+  <div class="rule"></div>
+  <div class="links"><a href="#">Email</a><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">CV</a></div>
+  <div class="k">Projets sélectionnés</div>
+  <div class="proj"><div class="no">I</div><div><h3>Jumeau numérique de campus</h3><p>Dashboards temps réel et assistant IA local.</p><div class="tg">Python · React · IoT</div></div></div>
+  <div class="proj"><div class="no">II</div><div><h3>Agents de code</h3><p>Des agents qui écrivent et testent du code en boucle.</p><div class="tg">LLMs · LangGraph</div></div></div>
+  <div class="proj"><div class="no">III</div><div><h3>Lecteur de musique Arduino</h3><p>Basse consommation, sur microcontrôleur.</p><div class="tg">C · Embarqué</div></div></div>
+  <div class="k">Compétences</div>
+  <div class="skills"><span>Python</span><span>JavaScript</span><span>React</span><span>C / C++</span><span>Docker</span><span>PyTorch</span></div>
+</div>
+</body></html>

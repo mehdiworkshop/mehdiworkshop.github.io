@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehdi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#ece9e3;--card:#fbfaf8;--fg:#1a1915;--mut:#78746b;--acc:#e5533c;--ink:#1a1915}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Space Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+  .grid{max-width:1000px;margin:0 auto;padding:44px 24px 70px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-auto-rows:minmax(142px,auto)}
+  .c{background:var(--card);border:1px solid #ded9cf;border-radius:20px;padding:26px}
+  .hero{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between}
+  .hero .pfp{width:68px;height:68px;border-radius:50%;background:var(--ink);color:#fbfaf8;display:grid;place-items:center;font-size:28px;font-weight:600}
+  .hero h1{font-size:38px;font-weight:600;letter-spacing:-.02em;margin-top:16px;line-height:1.05}
+  .hero p{color:var(--mut);margin-top:8px;font-size:15px}
+  .hero .cta{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .hero .cta a{font-size:13px;font-weight:500;text-decoration:none;color:#fbfaf8;background:var(--ink);padding:9px 15px;border-radius:10px}
+  .hero .cta a.o{background:transparent;color:var(--ink);border:1px solid #ded9cf}
+  .dark{background:var(--ink);color:#f3efe8}.dark .k{color:#a9a399}
+  .big{font-size:40px;font-weight:600;letter-spacing:-.02em}.sm{color:var(--mut);font-size:13px;margin-top:2px}
+  .acc{background:var(--acc);color:#fff}.acc .sm{color:#ffd9d1}
+  .proj{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between}
+  .proj .k{font-size:12px;color:var(--mut)}
+  .proj h3{font-size:20px;font-weight:600;margin-top:4px}
+  .proj .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .proj .tg span{font-size:12px;color:var(--mut);border:1px solid #ded9cf;border-radius:6px;padding:3px 9px}
+  .skills{grid-column:span 2;display:flex;flex-direction:column;justify-content:center}
+  .skills .k{font-size:12px;color:var(--mut);margin-bottom:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}.chips span{font-size:13px;font-weight:500;border:1px solid #ded9cf;border-radius:999px;padding:6px 13px}
+  @media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.hero,.proj,.skills{grid-column:span 2}}
+</style></head>
+<body>
+<div class="grid">
+  <div class="c hero"><div><div class="pfp">M</div><h1>Mehdi</h1><p>Étudiant en info · dev · IA</p></div><div class="cta"><a href="#">Email</a><a class="o" href="#">GitHub</a><a class="o" href="#">CV</a></div></div>
+  <div class="c dark proj"><div><div class="k">Projet · 2026</div><h3>Jumeau numérique de campus</h3></div><div class="tg"><span style="border-color:#3a382f;color:#cfc9bd">Python</span><span style="border-color:#3a382f;color:#cfc9bd">React</span></div></div>
+  <div class="c proj"><div><div class="k">Projet · 2025</div><h3>Agents de code</h3></div><div class="tg"><span>LLM</span><span>LangGraph</span></div></div>
+  <div class="c acc"><div class="big">IA</div><div class="sm">au cœur de mes projets</div></div>
+  <div class="c proj"><div><div class="k">Projet · 2025</div><h3>Lecteur musique Arduino</h3></div><div class="tg"><span>C</span><span>Embarqué</span></div></div>
+  <div class="c skills"><div class="k">Outils</div><div class="chips"><span>Python</span><span>JavaScript</span><span>React</span><span>C/C++</span><span>Docker</span><span>PyTorch</span></div></div>
+</div>
+</body></html>

@@ -90,6 +90,18 @@ pre.hidden{display:none}
 pre:not(.hidden){animation:slideDown .4s cubic-bezier(.2,.7,.2,1)}
 @keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 
+
+/* PORTFOLIO TEMPLATES GALLERY */
+.tgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,258px),1fr))}
+.tcard{padding:0;overflow:hidden}
+.tcard .thumb{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--panel);border-bottom:1.5px solid rgba(255,255,255,.45)}
+.tcard .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tcard:hover .thumb img{transform:scale(1.05)}
+.tcard h3{font-size:20px;margin:16px 20px 0}
+.tcard .pdesc{margin:8px 20px 0;font-size:14px}
+.tcard .pactions{padding:15px 20px 18px;margin-top:auto}
+@media (max-width:600px){ .tcard h3{font-size:19px} }
+
 /* FOOT */
 footer{padding:46px 0 70px;border-top:1px solid rgba(30,42,36,.12);font-family:Mono;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
@@ -128,7 +140,7 @@ footer a{color:var(--green);text-decoration:none;font-weight:700}
 <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
 <div class="cursorglow" aria-hidden="true"></div>
 
-<div class="updated"><div class="wrap">Last edited: <span id="edited">16 Dec 2026, 15:47 (Paris)</span></div></div>
+<div class="updated"><div class="wrap">Last edited: <span id="edited">18 Dec 2026, 15:20 (Paris)</span></div></div>
 
 <header>
   <div class="wrap">
@@ -247,6 +259,281 @@ NEGATIVE INSTRUCTIONS: No new background. No background change. No overly dramat
   </div>
 </section>
 
+<section id="portfolios">
+  <div class="wrap">
+    <div class="kick reveal">// free portfolio · 0 code</div>
+    <h2 class="reveal">Portfolio templates</h2>
+    <p class="lead reveal">Choisis un modèle, clique sur « Copier le prompt », puis colle-le dans Claude ou ChatGPT : l'IA t'interviewe et te renvoie <b>ton</b> portfolio perso en un seul fichier, prêt à mettre en ligne gratuitement sur GitHub.</p>
+
+    <div class="pgrid tgrid">
+      <article class="pcard tcard reveal" data-model="m16-navy">
+        <a class="thumb" href="templates/m16-navy/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Navy + teal">
+          <img src="templates/thumbs/m16-navy.jpg" alt="Aperçu du modèle Navy + teal" loading="lazy">
+        </a>
+        <h3>Navy + teal</h3>
+        <p class="pdesc">Bleu nuit sobre, accent menthe — inspiré des portfolios de devs reconnus.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m16-navy/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m17-bigtype">
+        <a class="thumb" href="templates/m17-bigtype/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Typo géante">
+          <img src="templates/thumbs/m17-bigtype.jpg" alt="Aperçu du modèle Typo géante" loading="lazy">
+        </a>
+        <h3>Typo géante</h3>
+        <p class="pdesc">Ton nom en très grand, noir & jaune, ultra contrasté.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m17-bigtype/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m21-cream">
+        <a class="thumb" href="templates/m21-cream/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Crème serif">
+          <img src="templates/thumbs/m21-cream.jpg" alt="Aperçu du modèle Crème serif" loading="lazy">
+        </a>
+        <h3>Crème serif</h3>
+        <p class="pdesc">Chaleureux, élégant, grande typo serif.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m21-cream/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m05-editorial">
+        <a class="thumb" href="templates/m05-editorial/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Éditorial">
+          <img src="templates/thumbs/m05-editorial.jpg" alt="Aperçu du modèle Éditorial" loading="lazy">
+        </a>
+        <h3>Éditorial</h3>
+        <p class="pdesc">Magazine : colonnes, serif, mise en page soignée.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m05-editorial/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m24-mesh">
+        <a class="thumb" href="templates/m24-mesh/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Mesh clair">
+          <img src="templates/thumbs/m24-mesh.jpg" alt="Aperçu du modèle Mesh clair" loading="lazy">
+        </a>
+        <h3>Mesh clair</h3>
+        <p class="pdesc">Moderne, dégradé pastel doux, cartes propres.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m24-mesh/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m01-minimal">
+        <a class="thumb" href="templates/m01-minimal/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Minimal">
+          <img src="templates/thumbs/m01-minimal.jpg" alt="Aperçu du modèle Minimal" loading="lazy">
+        </a>
+        <h3>Minimal</h3>
+        <p class="pdesc">Blanc, épuré, grande typo — à la Swiss.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m01-minimal/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m08-luxury">
+        <a class="thumb" href="templates/m08-luxury/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Dark élégant">
+          <img src="templates/thumbs/m08-luxury.jpg" alt="Aperçu du modèle Dark élégant" loading="lazy">
+        </a>
+        <h3>Dark élégant</h3>
+        <p class="pdesc">Noir profond + accents or, serif chic.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m08-luxury/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m03-bento">
+        <a class="thumb" href="templates/m03-bento/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Bento">
+          <img src="templates/thumbs/m03-bento.jpg" alt="Aperçu du modèle Bento" loading="lazy">
+        </a>
+        <h3>Bento</h3>
+        <p class="pdesc">Grille de boîtes modulaires colorées.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m03-bento/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m12-saas">
+        <a class="thumb" href="templates/m12-saas/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle SaaS">
+          <img src="templates/thumbs/m12-saas.jpg" alt="Aperçu du modèle SaaS" loading="lazy">
+        </a>
+        <h3>SaaS</h3>
+        <p class="pdesc">Bleu pro, landing page propre et moderne.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m12-saas/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m02-terminal">
+        <a class="thumb" href="templates/m02-terminal/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Terminal">
+          <img src="templates/thumbs/m02-terminal.jpg" alt="Aperçu du modèle Terminal" loading="lazy">
+        </a>
+        <h3>Terminal</h3>
+        <p class="pdesc">Mono vert sur noir, style ligne de commande.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m02-terminal/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m06-glass">
+        <a class="thumb" href="templates/m06-glass/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Glass">
+          <img src="templates/thumbs/m06-glass.jpg" alt="Aperçu du modèle Glass" loading="lazy">
+        </a>
+        <h3>Glass</h3>
+        <p class="pdesc">Verre dépoli, dégradé, effet translucide.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m06-glass/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m20-grid">
+        <a class="thumb" href="templates/m20-grid/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Grille projets">
+          <img src="templates/thumbs/m20-grid.jpg" alt="Aperçu du modèle Grille projets" loading="lazy">
+        </a>
+        <h3>Grille projets</h3>
+        <p class="pdesc">Grandes tuiles visuelles pour tes projets.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m20-grid/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m07-sidebar">
+        <a class="thumb" href="templates/m07-sidebar/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Sidebar">
+          <img src="templates/thumbs/m07-sidebar.jpg" alt="Aperçu du modèle Sidebar" loading="lazy">
+        </a>
+        <h3>Sidebar</h3>
+        <p class="pdesc">Barre latérale sombre + navigation fixe.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m07-sidebar/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m13-timeline">
+        <a class="thumb" href="templates/m13-timeline/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Timeline">
+          <img src="templates/thumbs/m13-timeline.jpg" alt="Aperçu du modèle Timeline" loading="lazy">
+        </a>
+        <h3>Timeline</h3>
+        <p class="pdesc">Frise verticale sombre, parcours chronologique.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m13-timeline/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m11-index">
+        <a class="thumb" href="templates/m11-index/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Mono index">
+          <img src="templates/thumbs/m11-index.jpg" alt="Aperçu du modèle Mono index" loading="lazy">
+        </a>
+        <h3>Mono index</h3>
+        <p class="pdesc">Tout en mono, liste épurée type index.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m11-index/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m18-notion">
+        <a class="thumb" href="templates/m18-notion/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Notion">
+          <img src="templates/thumbs/m18-notion.jpg" alt="Aperçu du modèle Notion" loading="lazy">
+        </a>
+        <h3>Notion</h3>
+        <p class="pdesc">Page document, cover + emojis, style Notion.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m18-notion/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m19-cv">
+        <a class="thumb" href="templates/m19-cv/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle CV papier">
+          <img src="templates/thumbs/m19-cv.jpg" alt="Aperçu du modèle CV papier" loading="lazy">
+        </a>
+        <h3>CV papier</h3>
+        <p class="pdesc">Une page type CV/résumé, serif, prêt à imprimer.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m19-cv/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m22-ghprofile">
+        <a class="thumb" href="templates/m22-ghprofile/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Profil GitHub">
+          <img src="templates/thumbs/m22-ghprofile.jpg" alt="Aperçu du modèle Profil GitHub" loading="lazy">
+        </a>
+        <h3>Profil GitHub</h3>
+        <p class="pdesc">Comme un README de profil GitHub, en mono.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m22-ghprofile/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m09-playful">
+        <a class="thumb" href="templates/m09-playful/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Playful">
+          <img src="templates/thumbs/m09-playful.jpg" alt="Aperçu du modèle Playful" loading="lazy">
+        </a>
+        <h3>Playful</h3>
+        <p class="pdesc">Coloré, fun, arrondi, plein de vie.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m09-playful/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m10-neumorphism">
+        <a class="thumb" href="templates/m10-neumorphism/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Neumorphism">
+          <img src="templates/thumbs/m10-neumorphism.jpg" alt="Aperçu du modèle Neumorphism" loading="lazy">
+        </a>
+        <h3>Neumorphism</h3>
+        <p class="pdesc">Gris doux, reliefs soft, boutons en relief.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m10-neumorphism/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m04-brutalist">
+        <a class="thumb" href="templates/m04-brutalist/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Brutaliste">
+          <img src="templates/thumbs/m04-brutalist.jpg" alt="Aperçu du modèle Brutaliste" loading="lazy">
+        </a>
+        <h3>Brutaliste</h3>
+        <p class="pdesc">Jaune/noir, bordures dures, brut et direct.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m04-brutalist/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m14-retro">
+        <a class="thumb" href="templates/m14-retro/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Rétro 90s">
+          <img src="templates/thumbs/m14-retro.jpg" alt="Aperçu du modèle Rétro 90s" loading="lazy">
+        </a>
+        <h3>Rétro 90s</h3>
+        <p class="pdesc">Fenêtre old-school, marquee, pixels.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m14-retro/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m15-neon">
+        <a class="thumb" href="templates/m15-neon/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Dark néon">
+          <img src="templates/thumbs/m15-neon.jpg" alt="Aperçu du modèle Dark néon" loading="lazy">
+        </a>
+        <h3>Dark néon</h3>
+        <p class="pdesc">Grille sombre + glow violet/cyan.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m15-neon/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+      <article class="pcard tcard reveal" data-model="m23-biolink">
+        <a class="thumb" href="templates/m23-biolink/index.html" target="_blank" rel="noopener" aria-label="Aperçu du modèle Bio-link">
+          <img src="templates/thumbs/m23-biolink.jpg" alt="Aperçu du modèle Bio-link" loading="lazy">
+        </a>
+        <h3>Bio-link</h3>
+        <p class="pdesc">Linktree : avatar + boutons empilés, mobile-first.</p>
+        <div class="pactions">
+          <a class="btn ghost" href="templates/m23-biolink/index.html" target="_blank" rel="noopener">Aperçu ↗</a>
+          <button class="btn" onclick="copyModel(this)">Copier le prompt</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <span>@mehdiworkshop</span>
@@ -254,6 +541,7 @@ NEGATIVE INSTRUCTIONS: No new background. No background change. No overly dramat
   </div>
 </footer>
 
+<script src="gallery-data.js"></script>
 <script>
 function togglePrompt(btn){
   const pre = btn.closest('.pcard').querySelector('pre');
@@ -266,6 +554,32 @@ function copyPrompt(btn){
     const old = btn.textContent; btn.textContent = 'Copied ✓';
     setTimeout(()=>btn.textContent = old, 1500);
   });
+}
+function copyModel(btn){
+  const card = btn.closest('.pcard');
+  const key = card && card.getAttribute('data-model');
+  const text = (window.MODELS && key && window.MODELS[key]) || '';
+  if(!text){ flash(btn,'Erreur \u2715',true); return; }
+  const done = ()=>flash(btn,'Copi\u00e9 \u2713',false);
+  const fallback = ()=>{
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='0'; ta.style.left='0'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      const ok=document.execCommand('copy'); document.body.removeChild(ta);
+      ok ? done() : flash(btn,'Erreur \u2715',true);
+    }catch(e){ flash(btn,'Erreur \u2715',true); }
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else { fallback(); }
+}
+function flash(btn,msg,err){
+  const old=btn.dataset.lbl || btn.textContent; btn.dataset.lbl=old;
+  btn.textContent=msg;
+  if(err) btn.style.borderColor='#C0392B';
+  setTimeout(()=>{ btn.textContent=old; btn.style.borderColor=''; },1600);
 }
 // scroll reveal (staggered)
 (function(){

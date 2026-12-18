@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehdi — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f4f2ee;--paper:#fff;--fg:#1f1d1a;--mut:#767064;--acc:#1f1d1a;--line:#e5e1d8}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--fg);padding:40px 16px}
+  .page{max-width:820px;margin:0 auto;background:var(--paper);box-shadow:0 10px 40px rgba(0,0,0,.08);padding:56px 56px 50px}
+  header{border-bottom:2px solid var(--fg);padding-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}
+  header h1{font-family:"Newsreader",serif;font-size:46px;font-weight:600;letter-spacing:-.01em}
+  header .role{font-family:"Newsreader",serif;font-style:italic;color:var(--mut);font-size:19px;margin-top:2px}
+  header .contact{font-size:13px;color:var(--mut);text-align:right;line-height:1.7}
+  header .contact a{color:var(--fg);text-decoration:none}
+  .cols{display:grid;grid-template-columns:1fr 210px;gap:40px;margin-top:28px}
+  h2{font-family:"Inter",sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:6px;margin:22px 0 14px}
+  h2:first-child{margin-top:0}
+  .job{margin-bottom:18px}
+  .job .t{display:flex;justify-content:space-between;align-items:baseline}
+  .job h3{font-family:"Newsreader",serif;font-size:19px;font-weight:600}
+  .job .yr{font-size:13px;color:var(--mut)}
+  .job .org{font-size:14px;color:var(--mut);font-style:italic}
+  .job p{font-size:14px;margin-top:5px;color:#3a362e}
+  .side .blk{font-size:14px;margin-bottom:6px}
+  .side .blk b{display:block;font-size:13px}
+  .chips span{display:inline-block;font-size:12.5px;border:1px solid var(--line);border-radius:4px;padding:3px 9px;margin:0 4px 5px 0}
+</style></head>
+<body>
+<div class="page">
+  <header><div><h1>Mehdi</h1><div class="role">Étudiant en informatique · Développeur · IA</div></div>
+    <div class="contact"><a href="#">bonjour@mehdi.dev</a><br>Paris · Alger<br><a href="#">github.com/mehdi</a> · <a href="#">LinkedIn</a></div></header>
+  <div class="cols">
+    <div class="main">
+      <h2>Projets</h2>
+      <div class="job"><div class="t"><h3>Jumeau numérique de campus</h3><span class="yr">2026</span></div><div class="org">Projet de recherche</div><p>Dashboards temps réel et assistant IA local pour des bâtiments intelligents.</p></div>
+      <div class="job"><div class="t"><h3>Agents de code</h3><span class="yr">2025</span></div><div class="org">Projet personnel</div><p>Une équipe d'agents qui écrivent, relisent et testent du code en boucle.</p></div>
+      <div class="job"><div class="t"><h3>Lecteur de musique Arduino</h3><span class="yr">2025</span></div><div class="org">Embarqué</div><p>Un lecteur basse consommation tenant dans un microcontrôleur.</p></div>
+      <div class="job"><div class="t"><h3>Sites vitrines — freelance</h3><span class="yr">2024</span></div><div class="org">Freelance</div><p>Sites de vente pour des PME (équipement, formation, BTP).</p></div>
+    </div>
+    <aside class="side">
+      <h2>Formation</h2>
+      <div class="blk"><b>M.Sc. Informatique — IA</b>2024 – 2026</div>
+      <div class="blk" style="margin-top:12px"><b>Licence Informatique</b>2021 – 2024</div>
+      <h2>Compétences</h2>
+      <div class="chips"><span>Python</span><span>JavaScript</span><span>React</span><span>C/C++</span><span>Docker</span><span>PyTorch</span></div>
+      <h2>Langues</h2>
+      <div class="blk">Français · Arabe · Anglais</div>
+    </aside>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehdi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fff;--fg:#37352f;--mut:#9b9a97;--acc:#2383e2;--line:#edece9;--hl:#fdf3e7}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}
+  .cover{height:140px;background:linear-gradient(120deg,#ffd9a8,#ffb3c7 55%,#c3b2ff)}
+  .wrap{max-width:720px;margin:0 auto;padding:0 56px 90px}
+  .emoji{font-size:66px;margin-top:-44px;line-height:1}
+  h1{font-size:40px;font-weight:700;letter-spacing:-.01em;margin:10px 0 4px}
+  .props{font-size:14px;color:var(--mut);margin-top:14px}
+  .props .row{display:flex;gap:10px;padding:5px 0}
+  .props .row .ky{width:130px;display:flex;align-items:center;gap:7px}
+  .props .row .vl{color:var(--fg)}
+  .props .tag{background:#e7f3f8;color:#1a7f9e;border-radius:4px;padding:1px 8px;font-size:13px;margin-right:5px}
+  .cb{display:flex;gap:10px;align-items:flex-start;background:var(--hl);border-radius:5px;padding:16px 16px;margin:26px 0;font-size:15px}
+  .cb .i{font-size:20px}
+  h2{font-size:22px;font-weight:700;margin:34px 0 10px;display:flex;align-items:center;gap:8px}
+  .item{border:1px solid var(--line);border-radius:7px;padding:14px 16px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start}
+  .item .ic{font-size:22px}
+  .item h3{font-size:16px;font-weight:600}
+  .item p{font-size:14px;color:#6b6a65;margin-top:2px}
+  .item .tg{margin-top:8px}.item .tg span{font-size:12px;background:#f1f0ee;border-radius:4px;padding:2px 7px;margin-right:4px;color:#6b6a65}
+  .inline a{color:var(--acc);text-decoration:none;border-bottom:1px solid #cfe3f6}
+  ul{margin:4px 0 0 2px;list-style:none}
+  li{padding:3px 0;font-size:15px}li::before{content:"•";color:var(--mut);margin-right:10px}
+  @media(max-width:620px){.wrap{padding:0 22px 70px}}
+</style></head>
+<body>
+  <div class="cover"></div>
+  <div class="wrap">
+    <div class="emoji">👨‍💻</div>
+    <h1>Mehdi</h1>
+    <div class="props">
+      <div class="row"><span class="ky">🧭 Rôle</span><span class="vl">Étudiant en informatique · Dev · IA</span></div>
+      <div class="row"><span class="ky">📍 Localisation</span><span class="vl">Paris · Alger</span></div>
+      <div class="row"><span class="ky">🟢 Statut</span><span class="vl"><span class="tag">Cherche un stage</span></span></div>
+      <div class="row"><span class="ky">🔗 Liens</span><span class="vl inline"><a href="#">Email</a> · <a href="#">GitHub</a> · <a href="#">CV</a></span></div>
+    </div>
+    <div class="cb"><span class="i">💡</span><span>Je construis des systèmes complets, du matériel jusqu'à l'IA qui tourne par-dessus. Voici une sélection de mes projets.</span></div>
+    <h2>📂 Projets</h2>
+    <div class="item"><span class="ic">🏢</span><div><h3>Jumeau numérique de campus</h3><p>Dashboards temps réel + assistant IA local.</p><div class="tg"><span>Python</span><span>React</span><span>IoT</span></div></div></div>
+    <div class="item"><span class="ic">🤖</span><div><h3>Agents de code</h3><p>Des agents qui écrivent et testent du code en boucle.</p><div class="tg"><span>LLM</span><span>LangGraph</span></div></div></div>
+    <div class="item"><span class="ic">🎵</span><div><h3>Lecteur de musique Arduino</h3><p>Basse consommation, sur microcontrôleur.</p><div class="tg"><span>C</span><span>Embarqué</span></div></div></div>
+    <h2>🧰 Compétences</h2>
+    <ul><li>Python · JavaScript · React</li><li>C / C++ · Docker · PyTorch</li><li>Git · Linux · SQL</li></ul>
+  </div>
+</body></html>

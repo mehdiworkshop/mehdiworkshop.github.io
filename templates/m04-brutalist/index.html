@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEHDI // PORTFOLIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#eae6dd;--ink:#111;--acc:#ff4a1c;--blue:#1f44ff}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Space Mono",monospace;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 20px 80px}
+  .nav{display:flex;justify-content:space-between;align-items:center;border:3px solid var(--ink);padding:12px 16px;background:#fff;font-weight:700;font-size:14px}
+  .nav .r{display:flex;gap:14px}
+  h1{font-family:"Archivo Black",sans-serif;font-size:clamp(56px,14vw,140px);line-height:.82;letter-spacing:-.04em;margin:44px 0 0;text-transform:uppercase}
+  .tag{display:inline-block;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;padding:9px 14px;margin-top:22px}
+  .bar{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .bar a{text-decoration:none;font-weight:700;font-size:14px;border:3px solid var(--ink);background:#fff;padding:12px 20px;box-shadow:5px 5px 0 var(--ink);color:var(--ink)}
+  .bar a:nth-child(2){background:var(--acc);color:#fff}.bar a:nth-child(3){background:var(--blue);color:#fff}
+  h2{font-family:"Archivo Black",sans-serif;font-size:24px;text-transform:uppercase;margin:62px 0 18px}
+  .projs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .p{border:3px solid var(--ink);background:#fff;padding:20px}
+  .p:nth-child(odd){box-shadow:6px 6px 0 var(--acc)}.p:nth-child(even){box-shadow:6px 6px 0 var(--blue)}
+  .p .n{font-size:12px;font-weight:700;color:#888}
+  .p h3{font-family:"Archivo Black",sans-serif;font-size:19px;text-transform:uppercase;margin:6px 0;line-height:1.05}
+  .p p{font-size:13px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px}
+  .tags span{border:3px solid var(--ink);background:#fff;padding:8px 13px;font-weight:700;font-size:13px}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="nav"><span>MEHDI™</span><span class="r"><span>[PROJETS]</span><span>[CONTACT]</span></span></div>
+  <h1>Mehdi</h1>
+  <span class="tag">ÉTUDIANT EN INFO × DÉVELOPPEUR × IA</span>
+  <div class="bar"><a href="#">EMAIL →</a><a href="#">GITHUB</a><a href="#">CV.PDF</a></div>
+  <h2>// Projets</h2>
+  <div class="projs">
+    <div class="p"><div class="n">01 / 2026</div><h3>Jumeau numérique</h3><p>Dashboards temps réel + IA locale.</p></div>
+    <div class="p"><div class="n">02 / 2025</div><h3>Agents de code</h3><p>Écrire et tester en boucle fermée.</p></div>
+    <div class="p"><div class="n">03 / 2025</div><h3>Music Player</h3><p>Sur microcontrôleur, basse conso.</p></div>
+    <div class="p"><div class="n">04 / 2024</div><h3>Sites business</h3><p>Vitrines PME, freelance.</p></div>
+  </div>
+  <h2>// Stack</h2>
+  <div class="tags"><span>PYTHON</span><span>REACT</span><span>C/C++</span><span>DOCKER</span><span>PYTORCH</span></div>
+</div>
+</body></html>

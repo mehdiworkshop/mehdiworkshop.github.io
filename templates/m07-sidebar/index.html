@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehdi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fbfaf9;--fg:#1a1d21;--mut:#8b8f96;--acc:#4f46e5;--line:#edecea;--side:#17171a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--fg);background:var(--bg);display:flex;min-height:100vh}
+  .side{width:280px;flex:none;background:var(--side);color:#fff;padding:40px 30px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+  .side .pfp{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#9089fc);display:grid;place-items:center;font-weight:700;font-size:26px}
+  .side h1{font-size:25px;font-weight:700;margin-top:20px;letter-spacing:-.01em}
+  .side .role{color:#9a9ca3;font-size:14px;margin-top:5px}
+  .side nav{margin-top:38px;display:flex;flex-direction:column;gap:2px}
+  .side nav a{color:#b6b8bf;text-decoration:none;font-size:14px;padding:9px 12px;border-radius:9px;display:flex;align-items:center;gap:10px}
+  .side nav a.on{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+  .side nav a .d{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
+  .side .links{margin-top:auto;display:flex;gap:9px}
+  .side .links a{color:#b6b8bf;text-decoration:none;font-size:12.5px;border:1px solid #2b2b30;border-radius:8px;padding:7px 11px}
+  main{flex:1;padding:54px 50px 80px;max-width:740px}
+  .intro{font-size:21px;line-height:1.55;margin-bottom:48px;font-weight:500}
+  .intro b{background:linear-gradient(transparent 60%,#e0ddff 0);padding:0 2px}
+  .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+  .proj{border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:12px;transition:.2s;background:#fff}
+  .proj:hover{box-shadow:0 10px 26px rgba(26,29,33,.06);transform:translateY(-2px)}
+  .proj .top{display:flex;justify-content:space-between}
+  .proj h3{font-size:18px;font-weight:700}.proj .yr{color:var(--mut);font-size:13px}
+  .proj p{color:var(--mut);font-size:14px;margin-top:5px}
+  .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.tg span{font-size:12px;color:var(--acc);background:#eeedfd;border-radius:6px;padding:4px 9px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}.chips span{font-size:13px;background:#f1f1ef;border-radius:999px;padding:7px 13px}
+  @media(max-width:760px){body{flex-direction:column}.side{width:100%;height:auto;position:static}main{padding:34px 24px}}
+</style></head>
+<body>
+  <aside class="side"><div class="pfp">M</div><h1>Mehdi</h1><div class="role">Étudiant en info · Dev · IA</div>
+    <nav><a class="on" href="#"><span class="d"></span>Accueil</a><a href="#"><span class="d"></span>Projets</a><a href="#"><span class="d"></span>Outils</a><a href="#"><span class="d"></span>Contact</a></nav>
+    <div class="links"><a href="#">GitHub</a><a href="#">CV</a></div>
+  </aside>
+  <main>
+    <p class="intro">Salut, moi c'est Mehdi. Je construis des <b>systèmes complets</b> — du hardware à l'IA. Voici une sélection de mes projets.</p>
+    <div class="k">Projets</div>
+    <div class="proj"><div class="top"><h3>Jumeau numérique de campus</h3><span class="yr">2026</span></div><p>Dashboards temps réel + assistant IA local.</p><div class="tg"><span>Python</span><span>React</span><span>IoT</span></div></div>
+    <div class="proj"><div class="top"><h3>Agents de code</h3><span class="yr">2025</span></div><p>Des agents qui écrivent et testent du code en boucle.</p><div class="tg"><span>LLM</span><span>LangGraph</span></div></div>
+    <div class="proj"><div class="top"><h3>Lecteur de musique Arduino</h3><span class="yr">2025</span></div><p>Basse consommation, sur microcontrôleur.</p><div class="tg"><span>C</span><span>Embarqué</span></div></div>
+    <div class="k" style="margin-top:44px">Outils</div>
+    <div class="chips"><span>Python</span><span>JavaScript</span><span>React</span><span>C/C++</span><span>Docker</span><span>PyTorch</span></div>
+  </main>
+</body></html>

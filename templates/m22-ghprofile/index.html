@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehdi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0d1117;--fg:#c9d1d9;--mut:#8b949e;--acc:#58a6ff;--green:#3fb950;--line:#21262d;--card:#161b22}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--bg);color:var(--fg);font-size:14px;line-height:1.6}
+  .wrap{max-width:900px;margin:0 auto;padding:40px 24px 80px;display:grid;grid-template-columns:260px 1fr;gap:34px}
+  .side .pfp{width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,#30363d,#161b22);border:1px solid var(--line);display:grid;place-items:center;font-size:72px;font-weight:700;color:var(--acc)}
+  .side h1{font-size:22px;font-weight:700;color:#e6edf3;margin-top:16px}
+  .side .u{font-size:17px;font-weight:400;color:var(--mut)}
+  .side .bio{font-size:14px;margin-top:12px}
+  .side .btn{display:block;text-align:center;background:#21262d;border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:14px;color:#c9d1d9;text-decoration:none;font-size:13px}
+  .side .meta{margin-top:14px;font-size:13px;color:var(--mut)}
+  .side .meta div{padding:3px 0}
+  .side a.link{color:var(--acc);text-decoration:none}
+  .main .tabs{border-bottom:1px solid var(--line);display:flex;gap:18px;font-size:14px;padding-bottom:0;margin-bottom:22px}
+  .main .tabs span{padding-bottom:10px;color:var(--mut)}
+  .main .tabs span.on{color:#e6edf3;border-bottom:2px solid #f78166;font-weight:500}
+  .readme{border:1px solid var(--line);border-radius:8px;padding:24px;background:var(--card)}
+  .readme h2{font-size:18px;color:#e6edf3;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+  .readme h2:not(:first-child){margin-top:26px}
+  .repo{border:1px solid var(--line);border-radius:7px;padding:16px;margin-bottom:12px}
+  .repo .n{color:var(--acc);font-weight:700;font-size:15px}
+  .repo p{color:var(--mut);font-size:13px;margin-top:5px}
+  .repo .b{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--mut);align-items:center}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--acc);display:inline-block;margin-right:5px}
+  .pydot{background:#3572A5}.cdot{background:#555}.jsdot{background:#f1e05a}
+  @media(max-width:700px){.wrap{grid-template-columns:1fr}.side .pfp{width:120px;height:120px;font-size:44px}}
+</style></head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <div class="pfp">M</div>
+    <h1>Mehdi</h1><div class="u">@mehdi</div>
+    <div class="bio">Étudiant en informatique. Je construis des systèmes complets, du hardware à l'IA.</div>
+    <a class="btn" href="#">Suivre</a>
+    <div class="meta">
+      <div>📍 Paris · Alger</div>
+      <div>🎓 M.Sc. Informatique — IA</div>
+      <div>🔗 <a class="link" href="#">mehdi.dev</a></div>
+      <div>✉️ <a class="link" href="#">bonjour@mehdi.dev</a></div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="tabs"><span class="on">📖 Overview</span><span>📦 Repositories 12</span><span>⭐ Stars</span></div>
+    <div class="readme">
+      <h2>👋 Salut, moi c'est Mehdi</h2>
+      <div>Je transforme des idées en systèmes qui tournent — du jumeau numérique de bâtiments à des agents IA. Actuellement : <span style="color:var(--green)">● cherche un stage</span>.</div>
+      <h2>📌 Projets épinglés</h2>
+      <div class="repo"><span class="n">jumeau-numerique-campus</span><p>Dashboards temps réel + assistant IA local.</p><div class="b"><span><span class="dot pydot"></span>Python</span><span>★ 48</span><span>⑂ 9</span></div></div>
+      <div class="repo"><span class="n">agents-de-code</span><p>Des agents qui écrivent et testent du code en boucle.</p><div class="b"><span><span class="dot pydot"></span>Python</span><span>★ 31</span><span>⑂ 4</span></div></div>
+      <div class="repo"><span class="n">arduino-music-player</span><p>Lecteur basse conso sur microcontrôleur.</p><div class="b"><span><span class="dot cdot"></span>C</span><span>★ 17</span><span>⑂ 2</span></div></div>
+    </div>
+  </main>
+</div>
+</body></html>

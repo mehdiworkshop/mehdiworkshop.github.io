@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehdi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#101014;--fg:#f2f2f0;--mut:#9a9aa2;--line:#242428}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+  .nav{max-width:1180px;margin:0 auto;padding:30px 28px;display:flex;justify-content:space-between;align-items:center}
+  .nav .lg{font-family:"Syne",sans-serif;font-weight:800;font-size:22px}
+  .nav .r a{color:var(--mut);text-decoration:none;margin-left:20px;font-size:14px}
+  .hero{max-width:1180px;margin:0 auto;padding:26px 28px 40px}
+  .hero h1{font-family:"Syne",sans-serif;font-size:clamp(44px,8vw,86px);font-weight:800;letter-spacing:-.02em;line-height:1;max-width:16ch}
+  .hero h1 .mut{color:var(--mut)}
+  .hero p{color:var(--mut);font-size:17px;margin-top:20px;max-width:46ch}
+  .grid{max-width:1180px;margin:30px auto 0;padding:0 28px 80px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .tile{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/11;border:1px solid var(--line)}
+  .tile .img{position:absolute;inset:0}
+  .t1 .img{background:linear-gradient(135deg,#2b3a67,#4f7fd1)}
+  .t2 .img{background:linear-gradient(135deg,#5a2d82,#c06bd6)}
+  .t3 .img{background:linear-gradient(135deg,#7a4320,#e0a05e)}
+  .t4 .img{background:linear-gradient(135deg,#1f5c4a,#49c08a)}
+  .tile .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;background:linear-gradient(transparent,rgba(0,0,0,.55));transition:.25s}
+  .tile:hover .ov{background:linear-gradient(transparent,rgba(0,0,0,.72))}
+  .tile .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+  .tile h3{font-family:"Syne",sans-serif;font-size:26px;font-weight:700;margin-top:4px}
+  .tile .tg{margin-top:8px;font-size:13px;color:rgba(255,255,255,.8)}
+  .big{grid-column:span 2;aspect-ratio:auto;min-height:260px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}.big{grid-column:span 1}}
+</style></head>
+<body>
+  <div class="nav"><div class="lg">Mehdi</div><div class="r"><a href="#">Projets</a><a href="#">À propos</a><a href="#">Contact</a></div></div>
+  <div class="hero"><h1>Étudiant en info qui <span class="mut">construit des choses.</span></h1><p>Du jumeau numérique de bâtiments à des agents IA — une sélection de mes projets.</p></div>
+  <div class="grid">
+    <div class="tile big t1"><div class="img"></div><div class="ov"><div class="k">Projet · 2026</div><h3>Jumeau numérique de campus</h3><div class="tg">Python · React · IoT · Local LLMs</div></div></div>
+    <div class="tile t2"><div class="img"></div><div class="ov"><div class="k">Projet · 2025</div><h3>Agents de code</h3><div class="tg">Python · LangGraph</div></div></div>
+    <div class="tile t3"><div class="img"></div><div class="ov"><div class="k">Projet · 2025</div><h3>Lecteur Arduino</h3><div class="tg">C · Embarqué</div></div></div>
+    <div class="tile t4"><div class="img"></div><div class="ov"><div class="k">Freelance · 2024</div><h3>Sites vitrines</h3><div class="tg">WordPress · PHP</div></div></div>
+  </div>
+</body></html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehdi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#06060b;--fg:#edeeff;--mut:#8a8fb3;--neon:#8b5cff;--cyan:#22e0ff;--line:#17172a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Space Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(640px 420px at 12% -6%,#8b5cff2e,transparent),radial-gradient(640px 520px at 102% 8%,#22e0ff22,transparent)}
+  body::after{content:"";position:fixed;inset:0;z-index:0;opacity:.3;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(circle at 50% 0,#000,transparent 72%)}
+  .wrap{position:relative;z-index:1;max-width:840px;margin:0 auto;padding:72px 24px 90px}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--cyan);border:1px solid #1d2440;border-radius:999px;padding:6px 14px;background:#0b0b18}
+  .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  h1{font-size:clamp(48px,9vw,86px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:22px 0 0}
+  h1 .g{background:linear-gradient(90deg,var(--neon),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{color:var(--mut);font-size:18px;margin-top:16px}
+  .cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+  .cta a{text-decoration:none;font-weight:600;font-size:14px;padding:12px 22px;border-radius:12px;color:#06060b;background:linear-gradient(90deg,var(--neon),var(--cyan));box-shadow:0 0 26px #8b5cff55}
+  .cta a.o{background:transparent;color:var(--fg);border:1px solid var(--line);box-shadow:none}
+  .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:58px 4px 18px}
+  .projs{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .card{background:linear-gradient(#0c0c19,#09090f);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.2s}
+  .card:hover{border-color:var(--neon);box-shadow:0 0 30px #8b5cff33;transform:translateY(-3px)}
+  .card h3{font-size:19px;font-weight:600}.card p{color:var(--mut);font-size:14px;margin-top:6px}
+  .card .tg{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}
+  .card .tg span{font-size:12px;color:var(--cyan);border:1px solid #16303c;border-radius:6px;padding:4px 9px}
+  .skills{display:flex;flex-wrap:wrap;gap:9px}
+  .skills span{font-size:13px;font-weight:500;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;background:#0b0b18}
+  @media(max-width:620px){.projs{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="wrap">
+  <span class="badge">Disponible pour un stage</span>
+  <h1>Je suis <span class="g">Mehdi</span></h1>
+  <div class="role">Étudiant en informatique · Développeur · Intelligence artificielle</div>
+  <div class="cta"><a href="#">Me contacter</a><a class="o" href="#">GitHub</a><a class="o" href="#">CV</a></div>
+  <div class="k">// Projets</div>
+  <div class="projs">
+    <div class="card"><h3>Jumeau numérique</h3><p>Dashboards temps réel + IA locale.</p><div class="tg"><span>Python</span><span>React</span><span>IoT</span></div></div>
+    <div class="card"><h3>Agents de code</h3><p>Écrire → tester en boucle fermée.</p><div class="tg"><span>LLM</span><span>LangGraph</span></div></div>
+    <div class="card"><h3>Lecteur Arduino</h3><p>Microcontrôleur, basse conso.</p><div class="tg"><span>C</span><span>Embarqué</span></div></div>
+    <div class="card"><h3>Sites business</h3><p>Vitrines PME, freelance.</p><div class="tg"><span>PHP</span><span>WordPress</span></div></div>
+  </div>
+  <div class="k">// Stack</div>
+  <div class="skills"><span>Python</span><span>JavaScript</span><span>React</span><span>C/C++</span><span>Docker</span><span>PyTorch</span></div>
+</div>
+</body></html>
